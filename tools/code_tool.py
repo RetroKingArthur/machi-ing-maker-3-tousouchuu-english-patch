@@ -200,6 +200,20 @@ def draw_routine():
             'out', JR_RA, NOP]
     return link(prog)
 
+# --- long choice lists ------------------------------------------------------------------------
+# A list of four or more choices (the Boss's help topics) is written into the box's second text
+# with FUN_08867be0, which sets the text but not its alignment flags (text + 0x80); the drawing
+# routine then reads those flags at every line break. Nothing ever sets them for this text, so
+# they are whatever the memory held: zero in PPSSPP (all lines at the left), something else on a
+# real PSP, where every line after the first came out centred and cut off. The call goes through
+# four words placed after the draw routine, which clear the flags first.
+LIST_CALL = (0x088B4ECC, 0x0C000000 | 0x08867BE0 >> 2)       # jal FUN_08867be0 (a0 = text, set in its delay slot; a1 = string)
+def list_stub():
+    import os
+    test = int(os.environ.get('MM3T_LIST_FLAGS', '0'))       # test builds only: a value to store instead of zero
+    head = [lw(V0, 0x12E0, S0)] + ([addiu(T0, ZERO, test), sw(T0, 0x110, V0)] if test else [sw(ZERO, 0x110, V0)])
+    return head + [j(0x08867BE0), addiu(A0, V0, 0x90)]
+
 # --- points on the Select Building screen -----------------------------------------------------
 PTS_CODE = FONT_END - 0x5E0                    # two routines, up to 120 words
 PTS_TEXT = FONT_END - 0x610                    # "Balance:", six places for the number, the coin; UTF-16
@@ -306,12 +320,14 @@ if __name__ == '__main__':
     w = lambda va: struct.unpack_from('<I', b, va + DELTA)[0]
     code, boss_at, name_at = routine(); draw = draw_routine()
     if CAVE + 4 * len(code) > ALT: sys.exit('ERROR: name routine is %d words, room for %d; nothing written' % (len(code), (ALT - CAVE) // 4))
-    if DRAW_AT + 4 * len(draw) > CAVE - 28: sys.exit('ERROR: draw routine is %d words, room for %d; nothing written' % (len(draw), (CAVE - DRAW_AT) // 4))
+    stub = list_stub(); LIST_AT = DRAW_AT + 4 * len(draw)
+    if LIST_AT + 4 * len(stub) > CAVE - 28: sys.exit('ERROR: draw routine and list stub are %d words, room for %d; nothing written' % (len(draw) + len(stub), (CAVE - 28 - DRAW_AT) // 4))
     size_word = w(FONT_STUB + 12)                       # ori a2,zero,size of the embedded font (font_tool.py)
     if size_word >> 16 != 0x3406: sys.exit('ERROR: no embedded font found; run font_tool.py with --custom first; nothing written')
     if FONT_AT + (size_word & 0xFFFF) > MONTH_AT: sys.exit('ERROR: the font reaches into the routine area; nothing written')
-    patches = hooks(boss_at, name_at) + [(DRAW_HOOK[0], DRAW_HOOK[1], jal(DRAW_AT), 'draw loop: matrix pointer')]
-    for at, words in ((CAVE, code), (DRAW_AT, draw)):
+    patches = hooks(boss_at, name_at) + [(DRAW_HOOK[0], DRAW_HOOK[1], jal(DRAW_AT), 'draw loop: matrix pointer'),
+                                         (LIST_CALL[0], LIST_CALL[1], jal(LIST_AT), 'long choice list: alignment flags cleared')]
+    for at, words in ((CAVE, code), (DRAW_AT, draw), (LIST_AT, stub)):
         cur = [w(at + 4 * i) for i in range(len(words))]
         if any(cur) and cur != words: sys.exit('ERROR: routine area at %#x is not empty; nothing written' % at)
     if any(w(a) for a in range(ALT, FONT_END, 4)): sys.exit('ERROR: data area at %#x is not empty; nothing written' % ALT)
@@ -319,6 +335,7 @@ if __name__ == '__main__':
         if w(va) not in (old, new): sys.exit('ERROR: unexpected code at %#x: %08x (%s); nothing written' % (va, w(va), what))
     struct.pack_into('<%dI' % len(code), b, CAVE + DELTA, *code)
     struct.pack_into('<%dI' % len(draw), b, DRAW_AT + DELTA, *draw)
+    struct.pack_into('<%dI' % len(stub), b, LIST_AT + DELTA, *stub)
     struct.pack_into('<%dI' % len(UNIT_COPY), b, CAVE - 28 + DELTA, *UNIT_COPY)
     for va, old, new, what in patches: struct.pack_into('<I', b, va + DELTA, new)
     open(sys.argv[2], 'wb').write(b)
@@ -343,3 +360,4 @@ if __name__ == '__main__':
     print('name plate: routine of %d words at %#x, 2 calls redirected; draw routine of %d words at %#x, 1 instruction redirected' % (len(code), CAVE, len(draw), DRAW_AT))
     print('date text: routine of %d words at %#x, 3 calls redirected, 1 test widened' % (len(m), MONTH_AT))
     print('build menu points: routines of %d words at %#x, 2 calls redirected' % (len(pts), PTS_CODE))
+    print('long choice list: %d words at %#x, 1 call redirected' % (len(stub), LIST_AT))

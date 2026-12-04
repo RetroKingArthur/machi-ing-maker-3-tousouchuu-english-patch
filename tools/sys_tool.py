@@ -55,10 +55,9 @@ KEEP = {'ULJS00242', 'SYS00', 'DAT00', 'RFM00', 'MM3.BIN', 'DAT', 'RFM'}
 # The autosave notice is opened by the boot overlay (archive slot 133, loaded with its header at
 # 0x08935F80): li a1,1 / li a2,0x198 / jal FUN_0885f4d4 / li a3,0xA1. Options 0xA1 = text sound
 # + OK button (0x20) + cancel disabled (0x80), which draws an "OK" box and an Enter-only legend.
-# 0x01 leaves a plain notice closed with the back button, the usual look in Western releases.
-# The overlay's follow-up routine (0x08938010) only waits for the dialog to close; it never
-# reads which button was pressed.
-NOTICE_PATCH = (0x296C, 0x240700A1, 0x24070001)      # archive offset (address 0x089380EC), old, new
+# It is left as the game has it: with the dialogs set to X as the confirm button (above), the
+# legend reads "X Enter" and X closes it. (An earlier version of the patch passed 0x01, a plain
+# notice closed with the back button, which is O once X confirms.)
 
 def strings(arc):
     o, s = struct.unpack_from('<II', arc, SLOT26 + ENTRY); b = arc[o:o + s]
@@ -96,10 +95,7 @@ if __name__ == '__main__':
             for x in bad: print('ERROR:', x)
             sys.exit('%d problem(s); nothing written' % len(bad))
         for va, old, new in DIALOG_PATCH: struct.pack_into('<I', boot, va + DELTA, new)
-        at, was, now = NOTICE_PATCH; cur_word = struct.unpack_from('<I', arc, at)[0]
-        if cur_word not in (was, now): sys.exit('ERROR: unexpected code at archive offset %#x: %08x; nothing written' % (at, cur_word))
-        struct.pack_into('<I', arc, at, now)
         open(a[1], 'wb').write(arc); open(a[2], 'wb').write(boot)
-        print('applied %d system strings; dialogs and keyboard set to English, X confirms, delete screen lists this game only (%d words); autosave notice without OK button (1 overlay word)' % (n, len(DIALOG_PATCH)))
+        print('applied %d system strings; dialogs and keyboard set to English, X confirms, delete screen lists this game only (%d words)' % (n, len(DIALOG_PATCH)))
     else:
         sys.exit(__doc__)
