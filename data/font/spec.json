@@ -1,0 +1,52 @@
+{
+ "_comment": "Input for: python3 tools/pgf_tool.py build data/font/spec.json build/custom.pgf  (paths are relative to this file)",
+ "ttf": "MPLUSRounded1c-Medium.ttf",
+ "font_name": "Rounded Mplus 1c Medium",
+ "font_type": "Regular",
+ "pixel_size": 18,
+ "point_size_64": 648,
+ "code_range": [
+  "0x20",
+  "0x7E"
+ ],
+ "grey_levels": 16,
+ "advance_step_64": 64,
+ "tabular_digits": true,
+ "ascender_64": 1013,
+ "descender_64": -139,
+ "ppsspp_tail_guard": true,
+ "max_bytes": 13908,
+ "icons": {
+  "cell": 18,
+  "top": 16,
+  "advance_64": 1152,
+  "glyphs": {
+   "0x80": "icons/spring.png",
+   "0x81": "icons/summer.png",
+   "0x82": "icons/autumn.png",
+   "0x83": "icons/winter.png",
+   "0x84": "icons/arrow.png",
+   "0x85": "icons/person.png",
+   "0x86": "icons/coin.png"
+  }
+ },
+ "copies": {
+  "0x7C": {
+   "of": "0x3A",
+   "extra_advance_64": 256,
+   "_comment": "colon followed by 4 pixels of space: the game writes \":\" straight before a number (font_tool.py uses this code for those colons); the vertical bar is not used by any text"
+  },
+  "0x87": {
+   "of": "0x86",
+   "extra_advance_64": 256,
+   "shift": 4,
+   "_comment": "the points coin with 4 pixels of space before it: the shop writes it straight after the price (lay_tool.py)"
+  }
+ },
+ "blanks": {
+  "0x88": {
+   "advance_of": "0x30",
+   "_comment": "a space as wide as a digit: code_tool.py puts it in front of the balance on the Select Building screen, so the line keeps its width whatever the number"
+  }
+ }
+}

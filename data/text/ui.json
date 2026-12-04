@@ -1,0 +1,1194 @@
+[
+ {
+  "off": 0,
+  "jp": "だみー",
+  "en": "Dummy"
+ },
+ {
+  "off": 8,
+  "jp": "車道設置",
+  "en": "Build Road"
+ },
+ {
+  "off": 20,
+  "jp": "歩道設置",
+  "en": "Build Sidewalk"
+ },
+ {
+  "off": 32,
+  "jp": "道路撤去",
+  "en": "Remove Road"
+ },
+ {
+  "off": 44,
+  "jp": "建物設置",
+  "en": "Build Building"
+ },
+ {
+  "off": 56,
+  "jp": "建物撤去",
+  "en": "Remove Building"
+ },
+ {
+  "off": 68,
+  "jp": "アイテム",
+  "en": "Items"
+ },
+ {
+  "off": 72,
+  "jp": "",
+  "en": "Items:",
+  "added": true
+ },
+ {
+  "off": 80,
+  "jp": "移住希望",
+  "en": "Move-in Wishes"
+ },
+ {
+  "off": 92,
+  "jp": "不満・要望",
+  "en": "Complaints"
+ },
+ {
+  "off": 104,
+  "jp": "街情報",
+  "en": "Town Info"
+ },
+ {
+  "off": 112,
+  "jp": "ヘルプ",
+  "en": "Help"
+ },
+ {
+  "off": 120,
+  "jp": "セーブ",
+  "en": "Save"
+ },
+ {
+  "off": 128,
+  "jp": "戻る",
+  "en": "Back"
+ },
+ {
+  "off": 136,
+  "jp": "設置しますか？",
+  "en": "Place it here?"
+ },
+ {
+  "off": 152,
+  "jp": "撤去しますか？",
+  "en": "Remove it?"
+ },
+ {
+  "off": 168,
+  "jp": "ポイントが足りません。",
+  "en": "Not enough points."
+ },
+ {
+  "off": 192,
+  "jp": "はい",
+  "en": "Yes"
+ },
+ {
+  "off": 200,
+  "jp": "いいえ",
+  "en": "No"
+ },
+ {
+  "off": 208,
+  "jp": "設置",
+  "en": "Place"
+ },
+ {
+  "off": 216,
+  "jp": "戻る",
+  "en": "Back"
+ },
+ {
+  "off": 224,
+  "jp": "行き先を指定してください",
+  "en": "Please choose a destination"
+ },
+ {
+  "off": 252,
+  "jp": "外に出る",
+  "en": "Go outside"
+ },
+ {
+  "off": 264,
+  "jp": "パスワードの送信",
+  "en": "Send password"
+ },
+ {
+  "off": 284,
+  "jp": "現在のミッションを確認",
+  "en": "Check current mission"
+ },
+ {
+  "off": 308,
+  "jp": "カメラの使用",
+  "en": "Use camera"
+ },
+ {
+  "off": 324,
+  "jp": "もう一度遊ぶ",
+  "en": "Play again"
+ },
+ {
+  "off": 340,
+  "jp": "マップを選ぶ",
+  "en": "Choose a map"
+ },
+ {
+  "off": 356,
+  "jp": "タイトルへ",
+  "en": "To title"
+ },
+ {
+  "off": 368,
+  "jp": "指令",
+  "en": "Orders"
+ },
+ {
+  "off": 376,
+  "jp": "着信あり",
+  "en": "Incoming call"
+ },
+ {
+  "off": 388,
+  "jp": "ゲームデータを保存する",
+  "en": "Save game data"
+ },
+ {
+  "off": 412,
+  "jp": "逃走中用データを保存する",
+  "en": "Save Tousouchuu data"
+ },
+ {
+  "off": 440,
+  "jp": "データを削除する",
+  "en": "Delete data"
+ },
+ {
+  "off": 460,
+  "jp": "タイトルに戻る",
+  "en": "Back to title"
+ },
+ {
+  "off": 476,
+  "jp": "ゲームを終了し、タイトル画面に戻ります。\n前回セーブした後のデータは\n保存されませんが、よろしいですか？",
+  "en": "This will end the game and return to the\ntitle screen. Anything since your last save\nwill not be kept. Is that OK?"
+ },
+ {
+  "off": 584,
+  "jp": "逃走時間",
+  "en": "Escape time"
+ },
+ {
+  "off": 596,
+  "jp": "ハンター追尾回数",
+  "en": "Times chased by Hunters"
+ },
+ {
+  "off": 616,
+  "jp": "ミッション達成率",
+  "en": "Mission completion rate"
+ },
+ {
+  "off": 636,
+  "jp": "獲得ポイント",
+  "en": "Points earned"
+ },
+ {
+  "off": 652,
+  "jp": "システムデータを作成中です",
+  "en": "Creating system data"
+ },
+ {
+  "off": 680,
+  "jp": "システムデータの作成が完了しました",
+  "en": "System data created"
+ },
+ {
+  "off": 716,
+  "jp": "システムデータをセーブ中です",
+  "en": "Saving system data"
+ },
+ {
+  "off": 748,
+  "jp": "システムデータのセーブが完了しました",
+  "en": "System data saved"
+ },
+ {
+  "off": 788,
+  "jp": "システムデータをロード中です",
+  "en": "Loading system data"
+ },
+ {
+  "off": 820,
+  "jp": "システムデータのロードが完了しました",
+  "en": "System data loaded"
+ },
+ {
+  "off": 860,
+  "jp": "システムデータの作成に失敗しました",
+  "en": "Failed to create system data"
+ },
+ {
+  "off": 896,
+  "jp": "システムデータのセーブに失敗しました",
+  "en": "Failed to save system data"
+ },
+ {
+  "off": 936,
+  "jp": "システムデータのロードに失敗しました",
+  "en": "Failed to load system data"
+ },
+ {
+  "off": 976,
+  "jp": "ロード",
+  "en": "Load"
+ },
+ {
+  "off": 984,
+  "jp": "決定",
+  "en": "OK"
+ },
+ {
+  "off": 992,
+  "jp": "開始",
+  "en": "Start"
+ },
+ {
+  "off": 1000,
+  "jp": "マップ０１",
+  "en": "Map 01"
+ },
+ {
+  "off": 1012,
+  "jp": "マップ０２",
+  "en": "Map 02"
+ },
+ {
+  "off": 1024,
+  "jp": "マップ０３",
+  "en": "Map 03"
+ },
+ {
+  "off": 1036,
+  "jp": "マップ０４",
+  "en": "Map 04"
+ },
+ {
+  "off": 1048,
+  "jp": "マップ０５",
+  "en": "Map 05"
+ },
+ {
+  "off": 1060,
+  "jp": "マップ０６",
+  "en": "Map 06"
+ },
+ {
+  "off": 1072,
+  "jp": "マップ０７",
+  "en": "Map 07"
+ },
+ {
+  "off": 1084,
+  "jp": "マップ０８",
+  "en": "Map 08"
+ },
+ {
+  "off": 1096,
+  "jp": "マップ０９",
+  "en": "Map 09"
+ },
+ {
+  "off": 1108,
+  "jp": "マップ１０",
+  "en": "Map 10"
+ },
+ {
+  "off": 1120,
+  "jp": "年目",
+  "en": ""
+ },
+ {
+  "off": 1128,
+  "jp": "春",
+  "en": ""
+ },
+ {
+  "off": 1132,
+  "jp": "夏",
+  "en": ""
+ },
+ {
+  "off": 1136,
+  "jp": "秋",
+  "en": ""
+ },
+ {
+  "off": 1140,
+  "jp": "冬",
+  "en": ""
+ },
+ {
+  "off": 1144,
+  "jp": "人口",
+  "en": "Population"
+ },
+ {
+  "off": 1148,
+  "jp": "",
+  "en": "Population:",
+  "added": true
+ },
+ {
+  "off": 1152,
+  "jp": "人気",
+  "en": "Popularity"
+ },
+ {
+  "off": 1156,
+  "jp": "",
+  "en": "Popularity:",
+  "added": true
+ },
+ {
+  "off": 1160,
+  "jp": "世帯数",
+  "en": "Households"
+ },
+ {
+  "off": 1164,
+  "jp": "",
+  "en": "Points:",
+  "added": true
+ },
+ {
+  "off": 1168,
+  "jp": "人口推移",
+  "en": "Population Trend"
+ },
+ {
+  "off": 1180,
+  "jp": "テナント割合",
+  "en": "Tenant Ratio"
+ },
+ {
+  "off": 1196,
+  "jp": "人",
+  "en": ""
+ },
+ {
+  "off": 1200,
+  "jp": "家",
+  "en": " family"
+ },
+ {
+  "off": 1204,
+  "jp": "回",
+  "en": " times"
+ },
+ {
+  "off": 1208,
+  "jp": "ｋｍ",
+  "en": "km"
+ },
+ {
+  "off": 1216,
+  "jp": "円",
+  "en": " yen"
+ },
+ {
+  "off": 1220,
+  "jp": "個",
+  "en": " "
+ },
+ {
+  "off": 1224,
+  "jp": "分",
+  "en": " min"
+ },
+ {
+  "off": 1228,
+  "jp": "世帯",
+  "en": "  "
+ },
+ {
+  "off": 1236,
+  "jp": "住宅",
+  "en": "Housing"
+ },
+ {
+  "off": 1244,
+  "jp": "オフィス",
+  "en": "Offices"
+ },
+ {
+  "off": 1256,
+  "jp": "生活用品",
+  "en": "Daily Goods"
+ },
+ {
+  "off": 1268,
+  "jp": "外食系",
+  "en": "Dining"
+ },
+ {
+  "off": 1276,
+  "jp": "趣味娯楽",
+  "en": "Leisure"
+ },
+ {
+  "off": 1288,
+  "jp": "工場",
+  "en": "Factories"
+ },
+ {
+  "off": 1296,
+  "jp": "公共施設",
+  "en": "Public Facilities"
+ },
+ {
+  "off": 1308,
+  "jp": "？？？？？？",
+  "en": "??????"
+ },
+ {
+  "off": 1324,
+  "jp": "サイズ",
+  "en": "Size"
+ },
+ {
+  "off": 1328,
+  "jp": "",
+  "en": "Size:",
+  "added": true
+ },
+ {
+  "off": 1332,
+  "jp": "居住世帯数",
+  "en": "Families"
+ },
+ {
+  "off": 1344,
+  "jp": "世帯人数",
+  "en": "Residents"
+ },
+ {
+  "off": 1356,
+  "jp": "従業員数",
+  "en": "Employees"
+ },
+ {
+  "off": 1368,
+  "jp": "来客数",
+  "en": "Customers"
+ },
+ {
+  "off": 1376,
+  "jp": "来園数",
+  "en": "Visitors"
+ },
+ {
+  "off": 1384,
+  "jp": "定員数",
+  "en": "Capacity"
+ },
+ {
+  "off": 1392,
+  "jp": "来院数",
+  "en": "Patients"
+ },
+ {
+  "off": 1400,
+  "jp": "ポイント",
+  "en": "Points "
+ },
+ {
+  "off": 1404,
+  "jp": "",
+  "en": "",
+  "added": true
+ },
+ {
+  "off": 1408,
+  "jp": "",
+  "en": "Points",
+  "added": true
+ },
+ {
+  "off": 1412,
+  "jp": "ボス",
+  "en": "Boss"
+ },
+ {
+  "off": 1420,
+  "jp": "目標人口",
+  "en": "Target Population"
+ },
+ {
+  "off": 1432,
+  "jp": "目標ジャンル",
+  "en": "Target Genre"
+ },
+ {
+  "off": 1448,
+  "jp": "テナント募集",
+  "en": "Tenant Wanted"
+ },
+ {
+  "off": 1464,
+  "jp": "企画事務所",
+  "en": "Planning Office"
+ },
+ {
+  "off": 1476,
+  "jp": "印刷会社　",
+  "en": "Printing Company"
+ },
+ {
+  "off": 1488,
+  "jp": "飲料会社　",
+  "en": "Beverage Company"
+ },
+ {
+  "off": 1500,
+  "jp": "会計事務所",
+  "en": "Accounting Firm"
+ },
+ {
+  "off": 1512,
+  "jp": "銀行　　　",
+  "en": "Bank"
+ },
+ {
+  "off": 1524,
+  "jp": "出版社　　",
+  "en": "Publisher"
+ },
+ {
+  "off": 1536,
+  "jp": "証券会社　",
+  "en": "Securities Firm"
+ },
+ {
+  "off": 1548,
+  "jp": "商社　　　",
+  "en": "Trading Company"
+ },
+ {
+  "off": 1560,
+  "jp": "ソフト開発",
+  "en": "Software Developer"
+ },
+ {
+  "off": 1572,
+  "jp": "デザイン　",
+  "en": "Design Studio"
+ },
+ {
+  "off": 1584,
+  "jp": "保険会社　",
+  "en": "Insurance Company"
+ },
+ {
+  "off": 1596,
+  "jp": "未入居",
+  "en": "Vacant"
+ },
+ {
+  "off": 1604,
+  "jp": "外出中",
+  "en": "Out"
+ },
+ {
+  "off": 1612,
+  "jp": "就寝中",
+  "en": "Asleep"
+ },
+ {
+  "off": 1620,
+  "jp": "定休日",
+  "en": "Closed Today"
+ },
+ {
+  "off": 1628,
+  "jp": "営業時間外",
+  "en": "After Hours"
+ },
+ {
+  "off": 1640,
+  "jp": "従業員不足",
+  "en": "Short-Staffed"
+ },
+ {
+  "off": 1652,
+  "jp": "営業中",
+  "en": "Open"
+ },
+ {
+  "off": 1660,
+  "jp": "在宅中",
+  "en": "At Home"
+ },
+ {
+  "off": 1668,
+  "jp": "[建設要求]",
+  "en": "[Build Request]"
+ },
+ {
+  "off": 1684,
+  "jp": "[撤去要求]",
+  "en": "[Removal Request]"
+ },
+ {
+  "off": 1700,
+  "jp": "ハンター",
+  "en": "Hunter"
+ },
+ {
+  "off": 1712,
+  "jp": "逃走時間",
+  "en": "Escape time"
+ },
+ {
+  "off": 1724,
+  "jp": "アイテムは、ショップやレストランに入り\n店員に話かければ購入することができます。\n\n様々なアイテムを使って、街の住人達との\nコミュニケーションに役立てましょう！",
+  "en": "You can buy items by entering shops and\nrestaurants and talking to the staff.\n\nUse all kinds of items to help you get\nalong with the people of the town!"
+ },
+ {
+  "off": 1888,
+  "jp": "移住希望者は、このリストに登録されます！\n\nこの街に移住を希望する住人達には、\n住居が必要となります。\n\n住居や働く場所が無いと、街から退去して　\nしまうので、住人の動向には注意しよう！",
+  "en": "People who want to move in are listed here!\n\nResidents hoping to move to this town\nneed somewhere to live.\n\nWith no home or workplace they will leave,\nso keep an eye on what residents are doing!"
+ },
+ {
+  "off": 2076,
+  "jp": "住人の不満や要望は、ここに登録されます！\n\n不満や要望を解決すると、その住人の知人が\n移住希望リストに追加されていきます。\n\n住人を満足させ、知人を紹介してもらう事で\nどんどんと、大きな街にしていきましょう！",
+  "en": "Complaints and requests are listed here!\n\nResolve one, and that resident's friends\nare added to the move-in wish list.\n\nKeep residents happy, get introductions,\nand grow the town bigger and bigger!"
+ },
+ {
+  "off": 2288,
+  "jp": "直線の車道が不足しています。",
+  "en": "Not enough straight road."
+ },
+ {
+  "off": 2320,
+  "jp": "車道が分断されています。\n全ての車道は、歩道か車道によって\n繋がっていなければいけません。",
+  "en": "The road is cut off.\nEvery road must be connected\nby a road or a sidewalk."
+ },
+ {
+  "off": 2412,
+  "jp": "他端末を待っています。",
+  "en": "Waiting for other systems."
+ },
+ {
+  "off": 2436,
+  "jp": "親の決定を待っています。",
+  "en": "Waiting for the host's decision."
+ },
+ {
+  "off": 2464,
+  "jp": "マップデータを送信中",
+  "en": "Sending map data"
+ },
+ {
+  "off": 2488,
+  "jp": "マップデータを受信中",
+  "en": "Receiving map data"
+ },
+ {
+  "off": 2512,
+  "jp": "自首用番号：",
+  "en": "Surrender number:"
+ },
+ {
+  "off": 2528,
+  "jp": "総逃走時間：",
+  "en": "Total escape time:"
+ },
+ {
+  "off": 2544,
+  "jp": "ミッション成功数：",
+  "en": "Missions succeeded:"
+ },
+ {
+  "off": 2564,
+  "jp": "ミッション失敗数：",
+  "en": "Missions failed:"
+ },
+ {
+  "off": 2584,
+  "jp": "逃走失敗：",
+  "en": "Escapes failed:"
+ },
+ {
+  "off": 2596,
+  "jp": "自首：",
+  "en": "Surrenders:"
+ },
+ {
+  "off": 2604,
+  "jp": "ステージクリア：",
+  "en": "Stages cleared:"
+ },
+ {
+  "off": 2624,
+  "jp": "総移動距離：",
+  "en": "Total distance moved:"
+ },
+ {
+  "off": 2640,
+  "jp": "走った距離：",
+  "en": "Distance run:"
+ },
+ {
+  "off": 2656,
+  "jp": "総獲得ポイント：",
+  "en": "Total points earned:"
+ },
+ {
+  "off": 2676,
+  "jp": "最高獲得ポイント：",
+  "en": "Most points earned:"
+ },
+ {
+  "off": 2696,
+  "jp": "マルチプレイ：",
+  "en": "Multiplayer:"
+ },
+ {
+  "off": 2712,
+  "jp": "全員逃走成功：",
+  "en": "Everyone escaped:"
+ },
+ {
+  "off": 2728,
+  "jp": "全員逃走失敗：",
+  "en": "Everyone failed:"
+ },
+ {
+  "off": 2744,
+  "jp": "自分だけ逃走成功：",
+  "en": "Only you escaped:"
+ },
+ {
+  "off": 2764,
+  "jp": "自分以外が逃走成功：",
+  "en": "Everyone but you escaped:"
+ },
+ {
+  "off": 2788,
+  "jp": "初めて逃走を成功させた",
+  "en": "Escaped successfully for the first time"
+ },
+ {
+  "off": 2812,
+  "jp": "一人用で５ステージクリアした",
+  "en": "Cleared 5 stages in single player"
+ },
+ {
+  "off": 2844,
+  "jp": "一人用で５回自首した",
+  "en": "Surrendered 5 times in single player"
+ },
+ {
+  "off": 2868,
+  "jp": "マルチプレイで５回自首した",
+  "en": "Surrendered 5 times in multiplayer"
+ },
+ {
+  "off": 2896,
+  "jp": "総移動距離が１００ｋｍ超える",
+  "en": "Total distance moved passes 100km"
+ },
+ {
+  "off": 2928,
+  "jp": "総獲得ポイント１０００万",
+  "en": "10 million total points earned"
+ },
+ {
+  "off": 2956,
+  "jp": "ミッションをクリアせず逃走成功した",
+  "en": "Escaped without clearing any mission"
+ },
+ {
+  "off": 2992,
+  "jp": "ミッションを全て達成し５ステージをクリアした",
+  "en": "Cleared 5 stages with every mission completed"
+ },
+ {
+  "off": 3040,
+  "jp": "逃走失敗数１０回",
+  "en": "10 failed escapes"
+ },
+ {
+  "off": 3060,
+  "jp": "作成マップで遊び、逃走成功した",
+  "en": "Played a custom map and escaped"
+ },
+ {
+  "off": 3092,
+  "jp": "一回もハンターに見つからず１ステージクリアした",
+  "en": "Cleared a stage without being spotted by a Hunter"
+ },
+ {
+  "off": 3140,
+  "jp": "ステージクリア数１０回",
+  "en": "10 stages cleared"
+ },
+ {
+  "off": 3164,
+  "jp": "ステージクリア数２０回",
+  "en": "20 stages cleared"
+ },
+ {
+  "off": 3188,
+  "jp": "ステージクリア数５０回",
+  "en": "50 stages cleared"
+ },
+ {
+  "off": 3212,
+  "jp": "逃走失敗数２０回",
+  "en": "20 failed escapes"
+ },
+ {
+  "off": 3232,
+  "jp": "逃走失敗数５０回",
+  "en": "50 failed escapes"
+ },
+ {
+  "off": 3252,
+  "jp": "マルチプレイ２０回",
+  "en": "20 multiplayer games"
+ },
+ {
+  "off": 3272,
+  "jp": "総プレイ時間２４時間突破",
+  "en": "Total play time passes 24 hours"
+ },
+ {
+  "off": 3300,
+  "jp": "人口が１００人を超えたので、\n庭付き和風住宅が\n建てられるようになりました！",
+  "en": "With population 100,\nJapanese-Style House with Garden\ncan now be built!"
+ },
+ {
+  "off": 3380,
+  "jp": "人口が１００人を超えたので、\n庭付き洋風住宅が\n建てられるようになりました！",
+  "en": "With population 100,\nWestern-Style House with Garden\ncan now be built!"
+ },
+ {
+  "off": 3460,
+  "jp": "人口が１５０人を超えたので、\nアパート（大）が\n建てられるようになりました！",
+  "en": "With population 150,\nApartment (Large)\ncan now be built!"
+ },
+ {
+  "off": 3540,
+  "jp": "人口が４００人を超えたので、\n団地（大）が\n建てられるようになりました！",
+  "en": "With population 400,\nHousing Complex (Large)\ncan now be built!"
+ },
+ {
+  "off": 3616,
+  "jp": "人口が２００人を超えたので、\nマンション（小）が\n建てられるようになりました！",
+  "en": "With population 200,\nCondominium (Small)\ncan now be built!"
+ },
+ {
+  "off": 3696,
+  "jp": "人口が５００人を超えたので、\nマンション（大）が\n建てられるようになりました！",
+  "en": "With population 500,\nCondominium (Large)\ncan now be built!"
+ },
+ {
+  "off": 3776,
+  "jp": "人口１５０人、オフィスが３軒以上になったので\nJTBが\n建てられるようになりました！",
+  "en": "With population 150 and 3+ offices,\nJTB\ncan now be built!"
+ },
+ {
+  "off": 3864,
+  "jp": "オフィスが５軒以上になったので、\n日の丸タクシーが\n建てられるようになりました！",
+  "en": "With 5+ offices,\nHinomaru Taxi\ncan now be built!"
+ },
+ {
+  "off": 3948,
+  "jp": "人口３５０人、オフィスが３軒以上になったので\nタイムズが\n建てられるようになりました！",
+  "en": "With population 350 and 3+ offices,\nTimes\ncan now be built!"
+ },
+ {
+  "off": 4036,
+  "jp": "人口が２５０人、オフィスが３軒以上になったので\n日本レンタカーが\n建てられるようになりました！",
+  "en": "With population 250 and 3+ offices,\nNippon Rent-A-Car\ncan now be built!"
+ },
+ {
+  "off": 4132,
+  "jp": "生活用品店が３軒以上になったので\nファミリーマートが\n建てられるようになりました！",
+  "en": "With 3+ daily goods stores,\nFamilyMart\ncan now be built!"
+ },
+ {
+  "off": 4216,
+  "jp": "１００世帯突破し、生活用品店が５軒以上になったので\nコンタクトのアイシティが\n建てられるようになりました！",
+  "en": "With 100+ households and 5+ daily goods stores,\nEye City Contacts\ncan now be built!"
+ },
+ {
+  "off": 4324,
+  "jp": "人口が３００人、生活用品店が５軒以上になったので\nスーパーマーケットが\n建てられるようになりました！",
+  "en": "With population 300 and 5+ daily goods stores,\nSupermarket\ncan now be built!"
+ },
+ {
+  "off": 4428,
+  "jp": "オフィスが１０％、生活用品店が５軒以上になったので\nAOKIが\n建てられるようになりました！",
+  "en": "With offices at 10% and 5+ daily goods stores,\nAOKI\ncan now be built!"
+ },
+ {
+  "off": 4524,
+  "jp": "人口が５００人、生活用品店が７軒以上になったので\nケーヨーD２が\n建てられるようになりました！",
+  "en": "With population 500 and 7+ daily goods stores,\nKeiyo D2\ncan now be built!"
+ },
+ {
+  "off": 4620,
+  "jp": "生活用品店が３軒以上になったので\nスリーエフが\n建てられるようになりました！",
+  "en": "With 3+ daily goods stores,\nThree F\ncan now be built!"
+ },
+ {
+  "off": 4700,
+  "jp": "生活用品店が６軒以上、小学校が２軒以上になったので\nミキハウスが\n建てられるようになりました！",
+  "en": "With 6+ daily goods stores and 2+ elementary schools,\nMiki House\ncan now be built!"
+ },
+ {
+  "off": 4796,
+  "jp": "５０世帯突破し、生活用品店が６軒以上になったので\nユニクロが\n建てられるようになりました！",
+  "en": "With 50+ households and 6+ daily goods stores,\nUNIQLO\ncan now be built!"
+ },
+ {
+  "off": 4888,
+  "jp": "生活用品店が３軒以上になったので\nサークルKが\n建てられるようになりました！",
+  "en": "With 3+ daily goods stores,\nCircle K\ncan now be built!"
+ },
+ {
+  "off": 4968,
+  "jp": "生活用品店が３軒以上になったので\nサンクスが\n建てられるようになりました！",
+  "en": "With 3+ daily goods stores,\nSunkus\ncan now be built!"
+ },
+ {
+  "off": 5044,
+  "jp": "生活用品が１０％、人口が４００人以上になったので\nカメラのキタムラが\n建てられるようになりました！",
+  "en": "With daily goods at 10% and population 400,\nCamera no Kitamura\ncan now be built!"
+ },
+ {
+  "off": 5144,
+  "jp": "１８０世帯突破し、娯楽が１５％以上になったので\nデパートが\n建てられるようになりました！",
+  "en": "With 180+ households and leisure at 15%,\nDepartment Store\ncan now be built!"
+ },
+ {
+  "off": 5236,
+  "jp": "人口が１０００人、娯楽が１８％以上になったので\nファッションビルが\n建てられるようになりました！",
+  "en": "With population 1000 and leisure at 18%,\nFashion Building\ncan now be built!"
+ },
+ {
+  "off": 5336,
+  "jp": "４０世帯突破し、外食店が５軒以上になったので\nガストが\n建てられるようになりました！",
+  "en": "With 40+ households and 5+ restaurants,\nGusto\ncan now be built!"
+ },
+ {
+  "off": 5424,
+  "jp": "人口が４００人、外食店が６軒以上になったので\n牛角が\n建てられるようになりました！",
+  "en": "With population 400 and 6+ restaurants,\nGyu-Kaku\ncan now be built!"
+ },
+ {
+  "off": 5508,
+  "jp": "生活用品が１０％、外食店が３軒以上になったので\nKFC名称変更が\n建てられるようになりました！",
+  "en": "With daily goods at 10% and 3+ restaurants,\nKFC\ncan now be built!"
+ },
+ {
+  "off": 5604,
+  "jp": "娯楽が１０％、外食店が５軒以上になったので\nＴＧＩフライデーズが\n建てられるようになりました！",
+  "en": "With leisure at 10% and 5+ restaurants,\nTGI Fridays\ncan now be built!"
+ },
+ {
+  "off": 5700,
+  "jp": "人口が４００人、外食店が５軒以上になったので\nトゥザハーブズが\n建てられるようになりました！",
+  "en": "With population 400 and 5+ restaurants,\nTo The Herbs\ncan now be built!"
+ },
+ {
+  "off": 5796,
+  "jp": "３０世帯突破し、外食店が３軒以上になったので\nピザーラが\n建てられるようになりました！",
+  "en": "With 30+ households and 3+ restaurants,\nPizza-La\ncan now be built!"
+ },
+ {
+  "off": 5884,
+  "jp": "人口が２００人、外食店が３軒以上になったので\nフレッシュネスバーガーが\n建てられるようになりました！",
+  "en": "With population 200 and 3+ restaurants,\nFreshness Burger\ncan now be built!"
+ },
+ {
+  "off": 5988,
+  "jp": "娯楽が１０％、外食店が３軒以上になったので\nモスバーガーが\n建てられるようになりました！",
+  "en": "With leisure at 10% and 3+ restaurants,\nMOS Burger\ncan now be built!"
+ },
+ {
+  "off": 6080,
+  "jp": "生活用品が１０％、外食店が５軒以上になったので\nバーミヤンが\n建てられるようになりました！",
+  "en": "With daily goods at 10% and 5+ restaurants,\nBamiyan\ncan now be built!"
+ },
+ {
+  "off": 6172,
+  "jp": "オフィスが１０％、外食店が３軒以上になったので\n吉野家が\n建てられるようになりました！",
+  "en": "With offices at 10% and 3+ restaurants,\nYoshinoya\ncan now be built!"
+ },
+ {
+  "off": 6260,
+  "jp": "オフィスが１０％、外食店が５軒以上になったので\n和民が\n建てられるようになりました！",
+  "en": "With offices at 10% and 5+ restaurants,\nWatami\ncan now be built!"
+ },
+ {
+  "off": 6348,
+  "jp": "オフィスが１０％、外食店が６軒以上になったので\nPRONTOが\n建てられるようになりました！",
+  "en": "With offices at 10% and 6+ restaurants,\nPRONTO\ncan now be built!"
+ },
+ {
+  "off": 6444,
+  "jp": "オフィスが１０％、外食店が４軒以上になったので\nCOCO壱番屋が\n建てられるようになりました！",
+  "en": "With offices at 10% and 4+ restaurants,\nCoCo Ichibanya\ncan now be built!"
+ },
+ {
+  "off": 6540,
+  "jp": "娯楽施設が３軒、高等学校が２軒以上になったので\n東進ハイスクールが\n建てられるようになりました！",
+  "en": "With 3+ leisure venues and 2+ high schools,\nToshin High School\ncan now be built!"
+ },
+ {
+  "off": 6640,
+  "jp": "外食が１０％、娯楽施設が７軒以上になったので\nレストランカラオケ・シダックスが\n建てられるようになりました！",
+  "en": "With dining at 10% and 7+ leisure venues,\nRestaurant Karaoke Shidax\ncan now be built!"
+ },
+ {
+  "off": 6752,
+  "jp": "外食が１５％、娯楽施設が１５軒以上になったので\nスタジアムが\n建てられるようになりました！",
+  "en": "With dining at 15% and 15+ leisure venues,\nStadium\ncan now be built!"
+ },
+ {
+  "off": 6844,
+  "jp": "人口が１２００人、娯楽が１５％以上になったので\nタワーが\n建てられるようになりました！",
+  "en": "With population 1200 and leisure at 15%,\nTower\ncan now be built!"
+ },
+ {
+  "off": 6932,
+  "jp": "１００世帯突破し、娯楽施設が１０軒以上になったので\nティップネスが\n建てられるようになりました！",
+  "en": "With 100+ households and 10+ leisure venues,\nTipness\ncan now be built!"
+ },
+ {
+  "off": 7032,
+  "jp": "人口が４００人、娯楽施設が７軒以上になったので\nタワーレコードが\n建てられるようになりました！",
+  "en": "With population 400 and 7+ leisure venues,\nTower Records\ncan now be built!"
+ },
+ {
+  "off": 7128,
+  "jp": "１００世帯突破し、娯楽施設が７軒以上になったので\nTSUTAYAが\n建てられるようになりました！",
+  "en": "With 100+ households and 7+ leisure venues,\nTSUTAYA\ncan now be built!"
+ },
+ {
+  "off": 7228,
+  "jp": "人口が１０００人、娯楽が１８％以上になったので\nフジテレビが\n建てられるようになりました！",
+  "en": "With population 1000 and leisure at 18%,\nFuji TV\ncan now be built!"
+ },
+ {
+  "off": 7320,
+  "jp": "外食が１０％、娯楽施設が５軒以上になったので\n博物館が\n建てられるようになりました！",
+  "en": "With dining at 10% and 5+ leisure venues,\nMuseum\ncan now be built!"
+ },
+ {
+  "off": 7408,
+  "jp": "２００世帯突破し、娯楽施設が７軒以上になったので\n日航ホテルが\n建てられるようになりました！",
+  "en": "With 200+ households and 7+ leisure venues,\nHotel Nikko\ncan now be built!"
+ },
+ {
+  "off": 7504,
+  "jp": "オフィスが１０％、娯楽施設が７軒以上になったので\nカプセルホテルが\n建てられるようになりました！",
+  "en": "With offices at 10% and 7+ leisure venues,\nCapsule Hotel\ncan now be built!"
+ },
+ {
+  "off": 7604,
+  "jp": "１５０世帯突破し、娯楽施設が１０軒以上になったので\nゴルフ練習所が\n建てられるようになりました！",
+  "en": "With 150+ households and 10+ leisure venues,\nGolf Driving Range\ncan now be built!"
+ },
+ {
+  "off": 7704,
+  "jp": "１００世帯突破し、娯楽施設が７軒以上になったので\nスーパー銭湯が\n建てられるようになりました！",
+  "en": "With 100+ households and 7+ leisure venues,\nSuper Sento Bathhouse\ncan now be built!"
+ },
+ {
+  "off": 7800,
+  "jp": "生活用品が１０％、娯楽施設が３軒以上になったので\nゲームショップが\n建てられるようになりました！",
+  "en": "With daily goods at 10% and 3+ leisure venues,\nGame Shop\ncan now be built!"
+ },
+ {
+  "off": 7900,
+  "jp": "人口が５００人、娯楽施設が５軒以上になったので\n水族館が\n建てられるようになりました！",
+  "en": "With population 500 and 5+ leisure venues,\nAquarium\ncan now be built!"
+ },
+ {
+  "off": 7988,
+  "jp": "人口が２００人を超えたので、\n寺が\n建てられるようになりました！",
+  "en": "With population 200,\nTemple\ncan now be built!"
+ },
+ {
+  "off": 8056,
+  "jp": "人口が４００人を超えたので、\n神社が\n建てられるようになりました！",
+  "en": "With population 400,\nShrine\ncan now be built!"
+ },
+ {
+  "off": 8124,
+  "jp": "生活用品が１５％、娯楽施設が５軒以上になったので\nPCショップが\n建てられるようになりました！",
+  "en": "With daily goods at 15% and 5+ leisure venues,\nPC Shop\ncan now be built!"
+ },
+ {
+  "off": 8220,
+  "jp": "娯楽施設が５軒、国立公園が１軒以上になったので\nテニスコートが\n建てられるようになりました！",
+  "en": "With 5+ leisure venues and 1+ national parks,\nTennis Court\ncan now be built!"
+ },
+ {
+  "off": 8316,
+  "jp": "交番が２軒以上になったので\n警察署が\n建てられるようになりました！",
+  "en": "With 2+ police boxes,\nPolice Station\ncan now be built!"
+ },
+ {
+  "off": 8384,
+  "jp": "警察署が２軒以上になったので\n警視庁が\n建てられるようになりました！",
+  "en": "With 2+ police stations,\nPolice Headquarters\ncan now be built!"
+ },
+ {
+  "off": 8456,
+  "jp": "消防署が３軒以上になったので\nレスキュー施設が\n建てられるようになりました！",
+  "en": "With 3+ fire stations,\nRescue Facility\ncan now be built!"
+ },
+ {
+  "off": 8536,
+  "jp": "診療所が２軒以上になったので\n総合病院（小）が\n建てられるようになりました！",
+  "en": "With 2+ clinics,\nGeneral Hospital (Small)\ncan now be built!"
+ },
+ {
+  "off": 8616,
+  "jp": "総合病院（小）が２軒以上になったので\n総合病院（大）が\n建てられるようになりました！",
+  "en": "With 2+ small general hospitals,\nGeneral Hospital (Large)\ncan now be built!"
+ },
+ {
+  "off": 8704,
+  "jp": "小・中・高等学校合わせて１０軒以上になったので\n総合学園が\n建てられるようになりました！",
+  "en": "With 10+ schools in total,\nCombined School\ncan now be built!"
+ },
+ {
+  "off": 8796,
+  "jp": "児童公園が４軒以上になったので\n広場公園が\n建てられるようになりました！",
+  "en": "With 4+ children's parks,\nPlaza Park\ncan now be built!"
+ },
+ {
+  "off": 8872,
+  "jp": "広場公園が３軒以上になったので\n国立公園が\n建てられるようになりました！",
+  "en": "With 3+ plaza parks,\nNational Park\ncan now be built!"
+ },
+ {
+  "off": 8948,
+  "jp": "娯楽が５％、外食店が３軒以上になったので\nパチンコ店が\n建てられるようになりました！",
+  "en": "With leisure at 5% and 3+ restaurants,\nPachinko Parlor\ncan now be built!"
+ }
+]

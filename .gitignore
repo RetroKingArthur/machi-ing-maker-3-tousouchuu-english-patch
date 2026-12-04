@@ -1,0 +1,18 @@
+# Original and rebuilt game files - never commit these
+*.iso
+*.BIN
+*.arc
+extracted/
+game_patched/
+build/
+dist/
+
+# Local tooling
+ghidra_project/
+repo/
+__pycache__/
+.DS_Store
+work/
+textures/original/
+textures/sheets/
+textures/index.html

@@ -1,0 +1,802 @@
+[
+ {
+  "index": 0,
+  "jp": "なし",
+  "en": "None"
+ },
+ {
+  "index": 1,
+  "jp": "ロック",
+  "en": "Rock"
+ },
+ {
+  "index": 2,
+  "jp": "ジャズ",
+  "en": "Jazz"
+ },
+ {
+  "index": 3,
+  "jp": "演歌",
+  "en": "Enka"
+ },
+ {
+  "index": 4,
+  "jp": "ボサノバ",
+  "en": "Bossa Nova"
+ },
+ {
+  "index": 5,
+  "jp": "ユーロビート",
+  "en": "Eurobeat"
+ },
+ {
+  "index": 6,
+  "jp": "イタリアーナ",
+  "en": "Italiana"
+ },
+ {
+  "index": 7,
+  "jp": "テリヤキチキン",
+  "en": "Teriyaki Pizza"
+ },
+ {
+  "index": 8,
+  "jp": "ピザーラナゲット",
+  "en": "PizzaLa Nuggets"
+ },
+ {
+  "index": 9,
+  "jp": "フォーシーズンサラダ",
+  "en": "4 Season Salad"
+ },
+ {
+  "index": 10,
+  "jp": "目玉焼きハンバーグ",
+  "en": "Fried Egg Steak"
+ },
+ {
+  "index": 11,
+  "jp": "山盛りポテトフライ",
+  "en": "Heaped Fries"
+ },
+ {
+  "index": 12,
+  "jp": "ガストグラタン",
+  "en": "Gusto Gratin"
+ },
+ {
+  "index": 13,
+  "jp": "ガストキングバーガー",
+  "en": "King Burger"
+ },
+ {
+  "index": 14,
+  "jp": "焼餃子",
+  "en": "Fried Gyoza"
+ },
+ {
+  "index": 15,
+  "jp": "バーミヤンラーメン",
+  "en": "Bamiyan Ramen"
+ },
+ {
+  "index": 16,
+  "jp": "チャーハン",
+  "en": "Fried Rice"
+ },
+ {
+  "index": 17,
+  "jp": "アンニンドウフ",
+  "en": "Almond Tofu"
+ },
+ {
+  "index": 18,
+  "jp": "コンピレーションCDアルバム",
+  "en": "Compilation CD"
+ },
+ {
+  "index": 19,
+  "jp": "ブルーレイ・ＤＶＤソフト",
+  "en": "Blu-ray / DVD"
+ },
+ {
+  "index": 20,
+  "jp": "街ｉｎｇメーカー３",
+  "en": "Machi-ing Mkr 3"
+ },
+ {
+  "index": 21,
+  "jp": "コミック最新刊",
+  "en": "Latest Comic"
+ },
+ {
+  "index": 22,
+  "jp": "デジタルカメラ",
+  "en": "Digital Camera"
+ },
+ {
+  "index": 23,
+  "jp": "デジカメプリント",
+  "en": "Photo Prints"
+ },
+ {
+  "index": 24,
+  "jp": "フォトブック",
+  "en": "Photo Book"
+ },
+ {
+  "index": 25,
+  "jp": "証明写真",
+  "en": "ID Photo"
+ },
+ {
+  "index": 26,
+  "jp": "胡蝶蘭",
+  "en": "Moth Orchid"
+ },
+ {
+  "index": 27,
+  "jp": "なかよしくらぶ猫の缶詰",
+  "en": "Canned Cat Food"
+ },
+ {
+  "index": 28,
+  "jp": "Ｄ２オリジナル富士山の水",
+  "en": "D2 Fuji Water"
+ },
+ {
+  "index": 29,
+  "jp": "自転車",
+  "en": "Bicycle"
+ },
+ {
+  "index": 30,
+  "jp": "窯出しとろけるプリン",
+  "en": "Melty Pudding"
+ },
+ {
+  "index": 31,
+  "jp": "フライドチキン",
+  "en": "Fried Chicken"
+ },
+ {
+  "index": 32,
+  "jp": "ほがら菓たいむピーナッツチョコ",
+  "en": "Peanut Choco"
+ },
+ {
+  "index": 33,
+  "jp": "ルベッタミートソーススパゲティ",
+  "en": "Meat Spaghetti"
+ },
+ {
+  "index": 34,
+  "jp": "ファミチキ",
+  "en": "Famichiki"
+ },
+ {
+  "index": 35,
+  "jp": "三ツ星パスタ",
+  "en": "3-Star Pasta"
+ },
+ {
+  "index": 36,
+  "jp": "Wクリームエクレア",
+  "en": "W Cream Eclair"
+ },
+ {
+  "index": 37,
+  "jp": "愛情むすび",
+  "en": "Love Onigiri"
+ },
+ {
+  "index": 38,
+  "jp": "エスピリトサントホットコーヒー",
+  "en": "Hot Coffee"
+ },
+ {
+  "index": 39,
+  "jp": "エスピリトサントアイスコーヒー",
+  "en": "Iced Coffee"
+ },
+ {
+  "index": 40,
+  "jp": "ナスとベーコンのパスタ",
+  "en": "Eggplant Pasta"
+ },
+ {
+  "index": 41,
+  "jp": "半熟卵の濃厚カルボナーラ",
+  "en": "Rich Carbonara"
+ },
+ {
+  "index": 42,
+  "jp": "ザ・プレミアム・モルツ（中)",
+  "en": "Premium Malt's"
+ },
+ {
+  "index": 43,
+  "jp": "マイルド角Dハイ",
+  "en": "Kaku Highball"
+ },
+ {
+  "index": 44,
+  "jp": "辛口チョリソのオーブン焼き",
+  "en": "Baked Chorizo"
+ },
+ {
+  "index": 45,
+  "jp": "生タコのカルパッチョ",
+  "en": "Octo Carpaccio"
+ },
+ {
+  "index": 46,
+  "jp": "ベビーシューズ",
+  "en": "Baby Shoes"
+ },
+ {
+  "index": 47,
+  "jp": "ミキハウスロゴTシャツ",
+  "en": "Miki House Tee"
+ },
+ {
+  "index": 48,
+  "jp": "ミキハウスジーンズ",
+  "en": "MikiHouse Jeans"
+ },
+ {
+  "index": 49,
+  "jp": "ミキハウスギフトセット",
+  "en": "Miki House Gift"
+ },
+ {
+  "index": 50,
+  "jp": "とびきりハンバーグサンド",
+  "en": "Tobikiri Burger"
+ },
+ {
+  "index": 51,
+  "jp": "モスバーガー",
+  "en": "MOS Burger"
+ },
+ {
+  "index": 52,
+  "jp": "テリヤキバーガー",
+  "en": "Teriyaki Burger"
+ },
+ {
+  "index": 53,
+  "jp": "モスライスバーガーきんぴら",
+  "en": "MOS Rice Burger"
+ },
+ {
+  "index": 54,
+  "jp": "ヒートテック",
+  "en": "HEATTECH"
+ },
+ {
+  "index": 55,
+  "jp": "ブラトップ",
+  "en": "Bra Top"
+ },
+ {
+  "index": 56,
+  "jp": "UT",
+  "en": "UT"
+ },
+ {
+  "index": 57,
+  "jp": "ジーンズ",
+  "en": "Jeans"
+ },
+ {
+  "index": 58,
+  "jp": "牛丼　並盛",
+  "en": "Beef Bowl (M)"
+ },
+ {
+  "index": 59,
+  "jp": "カルビ焼定食",
+  "en": "Kalbi Set Meal"
+ },
+ {
+  "index": 60,
+  "jp": "豚丼　並盛",
+  "en": "Pork Bowl (M)"
+ },
+ {
+  "index": 61,
+  "jp": "お新香",
+  "en": "Pickles"
+ },
+ {
+  "index": 62,
+  "jp": "牛角カルビ",
+  "en": "Gyu-Kaku Kalbi"
+ },
+ {
+  "index": 63,
+  "jp": "やみつき塩キャベツ",
+  "en": "Salted Cabbage"
+ },
+ {
+  "index": 64,
+  "jp": "カルビ専用ごはん",
+  "en": "Kalbi Rice"
+ },
+ {
+  "index": 65,
+  "jp": "とろ〜りチーズの豚キムチヂミ",
+  "en": "Kimchi Pancake"
+ },
+ {
+  "index": 66,
+  "jp": "トゥザハーブズピッツァ",
+  "en": "Herbs Pizza"
+ },
+ {
+  "index": 67,
+  "jp": "シーザースサラダ",
+  "en": "Caesar Salad"
+ },
+ {
+  "index": 68,
+  "jp": "魚介のトマトソーススパゲティ",
+  "en": "Seafood Pasta"
+ },
+ {
+  "index": 69,
+  "jp": "苺のミルフィーユパフェセット",
+  "en": "Berry Parfait"
+ },
+ {
+  "index": 70,
+  "jp": "羊羹",
+  "en": "Yokan"
+ },
+ {
+  "index": 71,
+  "jp": "干菓子",
+  "en": "Dry Sweets"
+ },
+ {
+  "index": 72,
+  "jp": "葛餅",
+  "en": "Kuzumochi"
+ },
+ {
+  "index": 73,
+  "jp": "芋羊羹",
+  "en": "Potato Yokan"
+ },
+ {
+  "index": 74,
+  "jp": "コロンビアスプレモブレンド",
+  "en": "Colombia Blend"
+ },
+ {
+  "index": 75,
+  "jp": "ＯＲとろけるカスタードシュー",
+  "en": "Custard Puff"
+ },
+ {
+  "index": 76,
+  "jp": "会津産こしひかり味わい御膳",
+  "en": "Aizu Rice Bento"
+ },
+ {
+  "index": 77,
+  "jp": "こんがりスナック　唐揚げ棒",
+  "en": "Karaage Stick"
+ },
+ {
+  "index": 78,
+  "jp": "缶ビール",
+  "en": "Canned Beer"
+ },
+ {
+  "index": 79,
+  "jp": "日本酒",
+  "en": "Sake"
+ },
+ {
+  "index": 80,
+  "jp": "ワイン",
+  "en": "Wine"
+ },
+ {
+  "index": 81,
+  "jp": "トマトジュース",
+  "en": "Tomato Juice"
+ },
+ {
+  "index": 82,
+  "jp": "超寿命電池",
+  "en": "Durable Battery"
+ },
+ {
+  "index": 83,
+  "jp": "家庭を照らす電球",
+  "en": "Home Light Bulb"
+ },
+ {
+  "index": 84,
+  "jp": "可愛いトースター",
+  "en": "Cute Toaster"
+ },
+ {
+  "index": 85,
+  "jp": "吸引力が違う掃除機",
+  "en": "Power Vacuum"
+ },
+ {
+  "index": 86,
+  "jp": "苺のショートケーキ",
+  "en": "Berry Shortcake"
+ },
+ {
+  "index": 87,
+  "jp": "ティラミス",
+  "en": "Tiramisu"
+ },
+ {
+  "index": 88,
+  "jp": "チーズケーキ",
+  "en": "Cheesecake"
+ },
+ {
+  "index": 89,
+  "jp": "フルーツのタルト",
+  "en": "Fruit Tart"
+ },
+ {
+  "index": 90,
+  "jp": "ミューズのイヤリング",
+  "en": "Muse Earrings"
+ },
+ {
+  "index": 91,
+  "jp": "エレガントなスカーフ",
+  "en": "Elegant Scarf"
+ },
+ {
+  "index": 92,
+  "jp": "ゴージャスマフラー",
+  "en": "Fancy Muffler"
+ },
+ {
+  "index": 93,
+  "jp": "ヴィーナスハイヒール",
+  "en": "Venus Heels"
+ },
+ {
+  "index": 94,
+  "jp": "立派なネギ",
+  "en": "Fine Leek"
+ },
+ {
+  "index": 95,
+  "jp": "こだわりの豆腐",
+  "en": "Artisan Tofu"
+ },
+ {
+  "index": 96,
+  "jp": "国産牛肉",
+  "en": "Domestic Beef"
+ },
+ {
+  "index": 97,
+  "jp": "ボス米",
+  "en": "Boss Rice"
+ },
+ {
+  "index": 98,
+  "jp": "絶品ようかん",
+  "en": "Superb Yokan"
+ },
+ {
+  "index": 99,
+  "jp": "感謝のギフトセット",
+  "en": "Thanks Gift Set"
+ },
+ {
+  "index": 100,
+  "jp": "子供用アスレチック",
+  "en": "Kids Jungle Gym"
+ },
+ {
+  "index": 101,
+  "jp": "男の憧れゴルフセット",
+  "en": "Dream Golf Set"
+ },
+ {
+  "index": 102,
+  "jp": "レインブーツ",
+  "en": "Rain Boots"
+ },
+ {
+  "index": 103,
+  "jp": "フリルブラウス",
+  "en": "Frilly Blouse"
+ },
+ {
+  "index": 104,
+  "jp": "レギンス",
+  "en": "Leggings"
+ },
+ {
+  "index": 105,
+  "jp": "トレンチコート",
+  "en": "Trench Coat"
+ },
+ {
+  "index": 106,
+  "jp": "きつねうどん",
+  "en": "Kitsune Udon"
+ },
+ {
+  "index": 107,
+  "jp": "カレーうどん",
+  "en": "Curry Udon"
+ },
+ {
+  "index": 108,
+  "jp": "ざるそば",
+  "en": "Zaru Soba"
+ },
+ {
+  "index": 109,
+  "jp": "年越しそば",
+  "en": "New Year Soba"
+ },
+ {
+  "index": 110,
+  "jp": "マグロの握り",
+  "en": "Tuna Nigiri"
+ },
+ {
+  "index": 111,
+  "jp": "イカの握り",
+  "en": "Squid Nigiri"
+ },
+ {
+  "index": 112,
+  "jp": "たまご焼き",
+  "en": "Tamagoyaki"
+ },
+ {
+  "index": 113,
+  "jp": "イクラの軍艦巻き",
+  "en": "Salmon Roe Roll"
+ },
+ {
+  "index": 114,
+  "jp": "中華そば",
+  "en": "Chuka Soba"
+ },
+ {
+  "index": 115,
+  "jp": "とんこつラーメン",
+  "en": "Tonkotsu Ramen"
+ },
+ {
+  "index": 116,
+  "jp": "塩ラーメン",
+  "en": "Shio Ramen"
+ },
+ {
+  "index": 117,
+  "jp": "味噌ラーメン",
+  "en": "Miso Ramen"
+ },
+ {
+  "index": 118,
+  "jp": "ウイスキー",
+  "en": "Whisky"
+ },
+ {
+  "index": 119,
+  "jp": "水割り",
+  "en": "Whisky & Water"
+ },
+ {
+  "index": 120,
+  "jp": "烏龍茶",
+  "en": "Oolong Tea"
+ },
+ {
+  "index": 121,
+  "jp": "お菓子セット",
+  "en": "Snack Set"
+ },
+ {
+  "index": 122,
+  "jp": "平積みの小説",
+  "en": "Featured Novel"
+ },
+ {
+  "index": 123,
+  "jp": "今日発売の週刊誌",
+  "en": "Weekly Magazine"
+ },
+ {
+  "index": 124,
+  "jp": "人生の詩集",
+  "en": "Poems on Life"
+ },
+ {
+  "index": 125,
+  "jp": "みんなのジョーシキ",
+  "en": "Common Sense"
+ },
+ {
+  "index": 126,
+  "jp": "マジカルモンスター",
+  "en": "Magical Monster"
+ },
+ {
+  "index": 127,
+  "jp": "ボスの大魔境クエスト",
+  "en": "Boss's Quest"
+ },
+ {
+  "index": 128,
+  "jp": "有名なシューズ",
+  "en": "Famous Shoes"
+ },
+ {
+  "index": 129,
+  "jp": "人気のグローブ",
+  "en": "Popular Glove"
+ },
+ {
+  "index": 130,
+  "jp": "よく使うボール",
+  "en": "Trusty Ball"
+ },
+ {
+  "index": 131,
+  "jp": "新発売のラケット",
+  "en": "New Racket"
+ },
+ {
+  "index": 132,
+  "jp": "プリンター用紙",
+  "en": "Printer Paper"
+ },
+ {
+  "index": 133,
+  "jp": "ＵＳＢメモリ",
+  "en": "USB Drive"
+ },
+ {
+  "index": 134,
+  "jp": "キーボード",
+  "en": "Keyboard"
+ },
+ {
+  "index": 135,
+  "jp": "ＣＰＵ",
+  "en": "CPU"
+ },
+ {
+  "index": 136,
+  "jp": "お部屋でお気軽SPASTYLE",
+  "en": "In-Room Spa"
+ },
+ {
+  "index": 137,
+  "jp": "スイーツ＆スイート",
+  "en": "Sweets & Suite"
+ },
+ {
+  "index": 138,
+  "jp": "執事付あなた専用プラン",
+  "en": "Butler Plan"
+ },
+ {
+  "index": 139,
+  "jp": "エコロジープラン",
+  "en": "Eco Plan"
+ },
+ {
+  "index": 140,
+  "jp": "フレッシュネスバーガー",
+  "en": "FreshnessBurger"
+ },
+ {
+  "index": 141,
+  "jp": "フライドポテト",
+  "en": "French Fries"
+ },
+ {
+  "index": 142,
+  "jp": "チーズドッグ",
+  "en": "Cheese Dog"
+ },
+ {
+  "index": 143,
+  "jp": "スパムバーガー",
+  "en": "Spam Burger"
+ },
+ {
+  "index": 144,
+  "jp": "オニオンリングス",
+  "en": "Onion Rings"
+ },
+ {
+  "index": 145,
+  "jp": "フライデーズバーガー",
+  "en": "Friday's Burger"
+ },
+ {
+  "index": 146,
+  "jp": "ベビーバック　リブ",
+  "en": "Baby Back Ribs"
+ },
+ {
+  "index": 147,
+  "jp": "フライデーズサンデー",
+  "en": "Friday's Sundae"
+ },
+ {
+  "index": 148,
+  "jp": "有機野菜のわたみサラダ",
+  "en": "Watami Salad"
+ },
+ {
+  "index": 149,
+  "jp": "国産有機大豆の寄せ豆腐",
+  "en": "Organic Tofu"
+ },
+ {
+  "index": 150,
+  "jp": "鉄鍋餃子",
+  "en": "Iron-Pan Gyoza"
+ },
+ {
+  "index": 151,
+  "jp": "厚焼き玉子",
+  "en": "Thick Omelette"
+ },
+ {
+  "index": 152,
+  "jp": "もてスリムスーツ",
+  "en": "Slim Suit"
+ },
+ {
+  "index": 153,
+  "jp": "しわガードスーツ",
+  "en": "No-Crease Suit"
+ },
+ {
+  "index": 154,
+  "jp": "超黒フォーマル",
+  "en": "Deep Black Suit"
+ },
+ {
+  "index": 155,
+  "jp": "プレミアムジャケット",
+  "en": "Premium Jacket"
+ },
+ {
+  "index": 156,
+  "jp": "ロースカツカレー",
+  "en": "Katsu Curry"
+ },
+ {
+  "index": 157,
+  "jp": "チーズカレー",
+  "en": "Cheese Curry"
+ },
+ {
+  "index": 158,
+  "jp": "やさいカレー",
+  "en": "Veggie Curry"
+ },
+ {
+  "index": 159,
+  "jp": "シーフードカレー",
+  "en": "Seafood Curry"
+ }
+]

@@ -1,0 +1,552 @@
+[
+ {
+  "index": 0,
+  "jp": "なし",
+  "en": "None"
+ },
+ {
+  "index": 1,
+  "jp": "芝生",
+  "en": "Grass"
+ },
+ {
+  "index": 2,
+  "jp": "海岸",
+  "en": "Coast"
+ },
+ {
+  "index": 3,
+  "jp": "歩道",
+  "en": "Sidewalk"
+ },
+ {
+  "index": 4,
+  "jp": "道路",
+  "en": "Road"
+ },
+ {
+  "index": 5,
+  "jp": "鉄道",
+  "en": "Railway"
+ },
+ {
+  "index": 6,
+  "jp": "和風住宅",
+  "en": "Japanese House"
+ },
+ {
+  "index": 7,
+  "jp": "洋風住宅",
+  "en": "Western House"
+ },
+ {
+  "index": 8,
+  "jp": "庭付き和風住宅",
+  "en": "J.House+Garden"
+ },
+ {
+  "index": 9,
+  "jp": "庭付き洋風住宅",
+  "en": "W.House+Garden"
+ },
+ {
+  "index": 10,
+  "jp": "アパート（小）",
+  "en": "Apartment (S)"
+ },
+ {
+  "index": 11,
+  "jp": "アパート（大）",
+  "en": "Apartment (L)"
+ },
+ {
+  "index": 12,
+  "jp": "団地（小）",
+  "en": "Complex (S)"
+ },
+ {
+  "index": 13,
+  "jp": "団地（大）",
+  "en": "Complex (L)"
+ },
+ {
+  "index": 14,
+  "jp": "マンション（小）",
+  "en": "Condo (S)"
+ },
+ {
+  "index": 15,
+  "jp": "マンション（大）",
+  "en": "Condo (L)"
+ },
+ {
+  "index": 16,
+  "jp": "オフィスビル",
+  "en": "Office Building"
+ },
+ {
+  "index": 17,
+  "jp": "タイムズ",
+  "en": "Times"
+ },
+ {
+  "index": 18,
+  "jp": "ＪＴＢ",
+  "en": "JTB"
+ },
+ {
+  "index": 19,
+  "jp": "ニッポンレンタカー",
+  "en": "Nippon Rentacar"
+ },
+ {
+  "index": 20,
+  "jp": "日の丸タクシー",
+  "en": "Hinomaru Taxi"
+ },
+ {
+  "index": 21,
+  "jp": "酒屋",
+  "en": "Liquor Store"
+ },
+ {
+  "index": 22,
+  "jp": "電気屋",
+  "en": "Electronics"
+ },
+ {
+  "index": 23,
+  "jp": "クリーニング屋",
+  "en": "Dry Cleaner"
+ },
+ {
+  "index": 24,
+  "jp": "ケーキ屋",
+  "en": "Cake Shop"
+ },
+ {
+  "index": 25,
+  "jp": "ブティック",
+  "en": "Boutique"
+ },
+ {
+  "index": 26,
+  "jp": "スーパーマーケット",
+  "en": "Supermarket"
+ },
+ {
+  "index": 27,
+  "jp": "デパート",
+  "en": "Dept. Store"
+ },
+ {
+  "index": 28,
+  "jp": "ファッションビル",
+  "en": "Fashion Bldg."
+ },
+ {
+  "index": 29,
+  "jp": "ファミリーマート",
+  "en": "FamilyMart"
+ },
+ {
+  "index": 30,
+  "jp": "スリーエフ",
+  "en": "Three F"
+ },
+ {
+  "index": 31,
+  "jp": "サークルＫ",
+  "en": "Circle K"
+ },
+ {
+  "index": 32,
+  "jp": "サンクス",
+  "en": "Sunkus"
+ },
+ {
+  "index": 33,
+  "jp": "コンタクトのアイシティ",
+  "en": "Eye City"
+ },
+ {
+  "index": 34,
+  "jp": "ＡＯＫＩ",
+  "en": "AOKI"
+ },
+ {
+  "index": 35,
+  "jp": "ミキハウス",
+  "en": "Miki House"
+ },
+ {
+  "index": 36,
+  "jp": "ユニクロ",
+  "en": "UNIQLO"
+ },
+ {
+  "index": 37,
+  "jp": "カメラのキタムラ",
+  "en": "Kitamura Camera"
+ },
+ {
+  "index": 38,
+  "jp": "ケーヨーＤ２",
+  "en": "Keiyo D2"
+ },
+ {
+  "index": 39,
+  "jp": "うどんそば屋",
+  "en": "Udon & Soba"
+ },
+ {
+  "index": 40,
+  "jp": "寿司屋",
+  "en": "Sushi Shop"
+ },
+ {
+  "index": 41,
+  "jp": "ラーメン屋",
+  "en": "Ramen Shop"
+ },
+ {
+  "index": 42,
+  "jp": "スナック",
+  "en": "Snack Bar"
+ },
+ {
+  "index": 43,
+  "jp": "ピザーラ",
+  "en": "Pizza-La"
+ },
+ {
+  "index": 44,
+  "jp": "フレッシュネスバーガー",
+  "en": "FreshnessBurger"
+ },
+ {
+  "index": 45,
+  "jp": "モスバーガー",
+  "en": "MOS Burger"
+ },
+ {
+  "index": 46,
+  "jp": "吉野家",
+  "en": "Yoshinoya"
+ },
+ {
+  "index": 47,
+  "jp": "CoCo壱番屋",
+  "en": "CoCo Ichibanya"
+ },
+ {
+  "index": 48,
+  "jp": "ガスト",
+  "en": "Gusto"
+ },
+ {
+  "index": 49,
+  "jp": "バーミヤン",
+  "en": "Bamiyan"
+ },
+ {
+  "index": 50,
+  "jp": "牛角",
+  "en": "Gyu-Kaku"
+ },
+ {
+  "index": 51,
+  "jp": "Ｔ.Ｇ.Ｉ.フライデーズ",
+  "en": "TGI Fridays"
+ },
+ {
+  "index": 52,
+  "jp": "トゥザハーブズ",
+  "en": "To The Herbs"
+ },
+ {
+  "index": 53,
+  "jp": "和民",
+  "en": "Watami"
+ },
+ {
+  "index": 54,
+  "jp": "ＰＲＯＮＴＯ",
+  "en": "PRONTO"
+ },
+ {
+  "index": 55,
+  "jp": "占い館",
+  "en": "Fortune Teller"
+ },
+ {
+  "index": 56,
+  "jp": "書店",
+  "en": "Bookstore"
+ },
+ {
+  "index": 57,
+  "jp": "ゲームショップ",
+  "en": "Game Shop"
+ },
+ {
+  "index": 58,
+  "jp": "スポーツショップ",
+  "en": "Sports Shop"
+ },
+ {
+  "index": 59,
+  "jp": "PCショップ",
+  "en": "PC Shop"
+ },
+ {
+  "index": 60,
+  "jp": "ゲームセンター",
+  "en": "Arcade"
+ },
+ {
+  "index": 61,
+  "jp": "カプセルホテル",
+  "en": "Capsule Hotel"
+ },
+ {
+  "index": 62,
+  "jp": "パチンコ店",
+  "en": "Pachinko Parlor"
+ },
+ {
+  "index": 63,
+  "jp": "スーパー銭湯",
+  "en": "Super Sento"
+ },
+ {
+  "index": 64,
+  "jp": "テニスコート",
+  "en": "Tennis Court"
+ },
+ {
+  "index": 65,
+  "jp": "博物館",
+  "en": "Museum"
+ },
+ {
+  "index": 66,
+  "jp": "水族館",
+  "en": "Aquarium"
+ },
+ {
+  "index": 67,
+  "jp": "寺",
+  "en": "Temple"
+ },
+ {
+  "index": 68,
+  "jp": "神社",
+  "en": "Shrine"
+ },
+ {
+  "index": 69,
+  "jp": "ゴルフ練習場",
+  "en": "Driving Range"
+ },
+ {
+  "index": 70,
+  "jp": "スタジアム",
+  "en": "Stadium"
+ },
+ {
+  "index": 71,
+  "jp": "タワー",
+  "en": "Tower"
+ },
+ {
+  "index": 72,
+  "jp": "東進ハイスクール",
+  "en": "Toshin School"
+ },
+ {
+  "index": 73,
+  "jp": "タワーレコード",
+  "en": "Tower Records"
+ },
+ {
+  "index": 74,
+  "jp": "ＴＳＵＴＡＹＡ",
+  "en": "TSUTAYA"
+ },
+ {
+  "index": 75,
+  "jp": "レストランカラオケ・シダックス",
+  "en": "Shidax Karaoke"
+ },
+ {
+  "index": 76,
+  "jp": "ティップネス",
+  "en": "Tipness"
+ },
+ {
+  "index": 77,
+  "jp": "日航ホテル",
+  "en": "Hotel Nikko"
+ },
+ {
+  "index": 78,
+  "jp": "フジテレビ",
+  "en": "Fuji TV"
+ },
+ {
+  "index": 79,
+  "jp": "食品工場",
+  "en": "Food Factory"
+ },
+ {
+  "index": 80,
+  "jp": "鉄工所",
+  "en": "Ironworks"
+ },
+ {
+  "index": 81,
+  "jp": "精密機器工場",
+  "en": "Precision Plant"
+ },
+ {
+  "index": 82,
+  "jp": "エネオス",
+  "en": "ENEOS"
+ },
+ {
+  "index": 83,
+  "jp": "駅",
+  "en": "Station"
+ },
+ {
+  "index": 84,
+  "jp": "市役所",
+  "en": "City Hall"
+ },
+ {
+  "index": 85,
+  "jp": "交番",
+  "en": "Police Box"
+ },
+ {
+  "index": 86,
+  "jp": "警察署",
+  "en": "Police Station"
+ },
+ {
+  "index": 87,
+  "jp": "警視庁",
+  "en": "Police HQ"
+ },
+ {
+  "index": 88,
+  "jp": "消防署",
+  "en": "Fire Station"
+ },
+ {
+  "index": 89,
+  "jp": "レスキュー施設",
+  "en": "Rescue Facility"
+ },
+ {
+  "index": 90,
+  "jp": "診療所",
+  "en": "Clinic"
+ },
+ {
+  "index": 91,
+  "jp": "総合病院（小）",
+  "en": "Hospital (S)"
+ },
+ {
+  "index": 92,
+  "jp": "総合病院（大）",
+  "en": "Hospital (L)"
+ },
+ {
+  "index": 93,
+  "jp": "保育園",
+  "en": "Nursery School"
+ },
+ {
+  "index": 94,
+  "jp": "小学校",
+  "en": "Elementary Sch."
+ },
+ {
+  "index": 95,
+  "jp": "中学校",
+  "en": "Junior High"
+ },
+ {
+  "index": 96,
+  "jp": "高等学校",
+  "en": "High School"
+ },
+ {
+  "index": 97,
+  "jp": "総合学園",
+  "en": "Combined School"
+ },
+ {
+  "index": 98,
+  "jp": "児童公園",
+  "en": "Children's Park"
+ },
+ {
+  "index": 99,
+  "jp": "ふれあい公園",
+  "en": "Community Park"
+ },
+ {
+  "index": 100,
+  "jp": "広場公園",
+  "en": "Plaza Park"
+ },
+ {
+  "index": 101,
+  "jp": "国立公園",
+  "en": "National Park"
+ },
+ {
+  "index": 102,
+  "jp": "公衆電話",
+  "en": "Pay Phone"
+ },
+ {
+  "index": 103,
+  "jp": "赤コーン",
+  "en": "Red Cone"
+ },
+ {
+  "index": 104,
+  "jp": "数字立看板",
+  "en": "Number Sign"
+ },
+ {
+  "index": 105,
+  "jp": "凍結ボックス",
+  "en": "Freeze Box"
+ },
+ {
+  "index": 106,
+  "jp": "ボタン",
+  "en": "Button"
+ },
+ {
+  "index": 107,
+  "jp": "レバー",
+  "en": "Lever"
+ },
+ {
+  "index": 108,
+  "jp": "宝箱",
+  "en": "Treasure Chest"
+ },
+ {
+  "index": 109,
+  "jp": "データ",
+  "en": "Data"
+ }
+]

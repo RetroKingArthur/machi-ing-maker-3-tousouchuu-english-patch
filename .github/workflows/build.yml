@@ -1,0 +1,82 @@
+# Build the downloads on every push and pull request: the translation package
+# (mm3t-english-data.zip, the same for every system) and the patcher program for Windows,
+# macOS and Linux. Each program is started once to check that it runs the tools from the
+# package. The four files and their SHA-256 checksums are kept as a build artifact.
+# Releases are made by hand (release.yml).
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  patcher:
+    name: patcher (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, name: windows, file: mm3t-english-patcher.exe}
+          - {os: macos-latest, name: macos, file: mm3t-english-patcher}
+          - {os: ubuntu-22.04, name: linux, file: mm3t-english-patcher}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the build tools
+        run: pip install pyinstaller "pillow>=10,<14"
+      - name: Build
+        run: |
+          pyinstaller --noconfirm --distpath dist --workpath build/pyinstaller packaging/patcher.spec
+          python packaging/make_data.py
+      - name: The program runs the tools from the package next to it
+        run: dist/${{ matrix.file }} --selftest
+      - name: Pack
+        shell: bash
+        run: |
+          mkdir release
+          cp packaging/README.txt dist/README.txt
+          cd dist
+          if [ "${{ matrix.name }}" = windows ]; then 7z a ../release/mm3t-english-patcher-windows.zip "${{ matrix.file }}" README.txt
+          else chmod +x "${{ matrix.file }}"; tar czf ../release/mm3t-english-patcher-${{ matrix.name }}.tar.gz "${{ matrix.file }}" README.txt; fi
+          # the translation package is the same everywhere: the Linux one is the one delivered
+          if [ "${{ matrix.name }}" = linux ]; then cp mm3t-english-data.zip ../release/; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.name }}-${{ github.sha }}
+          path: release/
+          retention-days: 1
+          if-no-files-found: error
+
+  # The one check the protection of main asks for: all three systems built, and their
+  # files are together in one artifact.
+  build:
+    needs: patcher
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: part-*-${{ github.sha }}
+          path: release
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd release
+          ls mm3t-english-data.zip mm3t-english-patcher-windows.zip mm3t-english-patcher-macos.tar.gz mm3t-english-patcher-linux.tar.gz
+          sha256sum mm3t-english-* | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mm3t-english-${{ github.sha }}
+          path: release/
+          retention-days: 14
+          if-no-files-found: error

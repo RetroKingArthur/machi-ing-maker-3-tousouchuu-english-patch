@@ -1,0 +1,267 @@
+[
+ {
+  "off": 0,
+  "cap": 127,
+  "jp": "ワイヤレスLANスイッチがオフになっています。\n接続するにはスイッチをオンにしてください。",
+  "en": "The WLAN switch is turned off.\nPlease turn the switch on to connect."
+ },
+ {
+  "off": 128,
+  "cap": 55,
+  "jp": "接続中です。\nしばらくお待ちください。",
+  "en": "Connecting.\nPlease wait a moment."
+ },
+ {
+  "off": 184,
+  "cap": 39,
+  "jp": "接続エラーが発生しました。",
+  "en": "A connection error has occurred."
+ },
+ {
+  "off": 224,
+  "cap": 75,
+  "jp": "対戦相手とチャンネル設定が不整合になっています。",
+  "en": "Your channel settings do not match your opponent's."
+ },
+ {
+  "off": 300,
+  "cap": 43,
+  "jp": "タイムアウトが発生しました。",
+  "en": "A timeout has occurred."
+ },
+ {
+  "off": 344,
+  "cap": 35,
+  "jp": "接続先が存在しません。",
+  "en": "The destination does not exist."
+ },
+ {
+  "off": 380,
+  "cap": 27,
+  "jp": "切断されました。",
+  "en": "You have been disconnected."
+ },
+ {
+  "off": 408,
+  "cap": 295,
+  "jp": "本ゲームはオートセーブ機能に対応しています。オートセーブ中にはメモリースティック デュオ™アクセスランプが点滅しますので、その間はメモリースティック™を抜いたり、本体の電源を切ったりしないで下さい。",
+  "en": "This game supports an autosave feature. While autosaving, the Memory Stick Duo™ access indicator will flash. During that time, do not remove the Memory Stick™ or turn off the system."
+ },
+ {
+  "off": 704,
+  "cap": 67,
+  "jp": "メモリースティック™が差し込まれていません。",
+  "en": "No Memory Stick™ is inserted."
+ },
+ {
+  "off": 772,
+  "cap": 231,
+  "jp": "メモリースティック™の空き容量が不足しています。システムデータをセーブするには空き容量が１２８KB以上必要です。\nデータの削除を行い空き容量を確保しますか？",
+  "en": "There is not enough free space on the\nMemory Stick™. At least 128KB of free\nspace is required to save system data.\nDelete data to free up space?"
+ },
+ {
+  "off": 1004,
+  "cap": 227,
+  "jp": "メモリースティック™の空き容量が不足しています。ゲームデータをセーブするには空き容量が６０８KB以上必要です。\nデータの削除を行い空き容量を確保しますか？",
+  "en": "There is not enough free space on the\nMemory Stick™. At least 608KB of free\nspace is required to save game data.\nDelete data to free up space?"
+ },
+ {
+  "off": 1232,
+  "cap": 231,
+  "jp": "メモリースティック™の空き容量が不足しています。逃走中用データをセーブするには空き容量が１６０KB以上必要です。\nデータの削除を行い空き容量を確保しますか？",
+  "en": "There is not enough free space on the\nMemory Stick™. At least 160KB of free\nspace is required to save Tousouchuu data.\nDelete data to free up space?"
+ },
+ {
+  "off": 1464,
+  "cap": 11,
+  "jp": "ULJS00242",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1476,
+  "cap": 7,
+  "jp": "SYS00",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1484,
+  "cap": 7,
+  "jp": "DAT00",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1492,
+  "cap": 7,
+  "jp": "RFM00",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1500,
+  "cap": 7,
+  "jp": "MM3.BIN",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1508,
+  "cap": 27,
+  "jp": "新規データを作成",
+  "en": "Create New Data"
+ },
+ {
+  "off": 1536,
+  "cap": 31,
+  "jp": "街ingメーカー3×逃走中",
+  "en": "City Maker 3 × On the Run"
+ },
+ {
+  "off": 1568,
+  "cap": 23,
+  "jp": "システムデータ",
+  "en": "System Data"
+ },
+ {
+  "off": 1592,
+  "cap": 15,
+  "jp": "本編データ",
+  "en": "Main Game Data"
+ },
+ {
+  "off": 1608,
+  "cap": 31,
+  "jp": "逃走中用マップデータ",
+  "en": "Tousouchuu Map Data"
+ },
+ {
+  "off": 1640,
+  "cap": 3,
+  "jp": "DAT",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1644,
+  "cap": 3,
+  "jp": "RFM",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 1648,
+  "cap": 15,
+  "jp": "マップ０１",
+  "en": "Map 01"
+ },
+ {
+  "off": 1664,
+  "cap": 15,
+  "jp": "マップ０２",
+  "en": "Map 02"
+ },
+ {
+  "off": 1680,
+  "cap": 15,
+  "jp": "マップ０３",
+  "en": "Map 03"
+ },
+ {
+  "off": 1696,
+  "cap": 15,
+  "jp": "マップ０４",
+  "en": "Map 04"
+ },
+ {
+  "off": 1712,
+  "cap": 15,
+  "jp": "マップ０５",
+  "en": "Map 05"
+ },
+ {
+  "off": 1728,
+  "cap": 15,
+  "jp": "マップ０６",
+  "en": "Map 06"
+ },
+ {
+  "off": 1744,
+  "cap": 15,
+  "jp": "マップ０７",
+  "en": "Map 07"
+ },
+ {
+  "off": 1760,
+  "cap": 15,
+  "jp": "マップ０８",
+  "en": "Map 08"
+ },
+ {
+  "off": 1776,
+  "cap": 15,
+  "jp": "マップ０９",
+  "en": "Map 09"
+ },
+ {
+  "off": 1792,
+  "cap": 15,
+  "jp": "マップ１０",
+  "en": "Map 10"
+ },
+ {
+  "off": 1808,
+  "cap": 15,
+  "jp": "マ ッ プ：",
+  "en": "Map:"
+ },
+ {
+  "off": 1824,
+  "cap": 11,
+  "jp": "人口：",
+  "en": "Population:"
+ },
+ {
+  "off": 1836,
+  "cap": 15,
+  "jp": "ポイント：",
+  "en": "Points:"
+ },
+ {
+  "off": 1852,
+  "cap": 151,
+  "jp": "このデータを削除すると本ゲームの進行に\n影響が出る場合がありますので、\n削除しないようにしてください。",
+  "en": "Deleting this data may affect your\nprogress in the game, so please\ndo not delete it."
+ },
+ {
+  "off": 2004,
+  "cap": 15,
+  "jp": "マップ：",
+  "en": "Map:"
+ },
+ {
+  "off": 2020,
+  "cap": 15,
+  "jp": "逃走時間：",
+  "en": "Escape Time:"
+ },
+ {
+  "off": 2036,
+  "cap": 19,
+  "jp": "ハンター数：",
+  "en": "Hunters:"
+ },
+ {
+  "off": 2056,
+  "cap": 3,
+  "jp": "人",
+  "en": " "
+ },
+ {
+  "off": 2060,
+  "cap": 3,
+  "jp": "分",
+  "en": "min"
+ }
+]

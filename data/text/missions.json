@@ -1,0 +1,193 @@
+[
+ {
+  "off": 2332,
+  "jp": "０１２３４５６７８９＊＃＠＄",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 2436,
+  "jp": "＊分以内に道路の＃箇所に設置された看板の",
+  "en": "＃ number signs on roads.",
+  "symbols_moved": true
+ },
+ {
+  "off": 2488,
+  "jp": "＃つの数字を入力せよ。（順不動）",
+  "en": "Enter all ＃ within ＊ min.",
+  "symbols_moved": true
+ },
+ {
+  "off": 2540,
+  "jp": "＊分以内に＄の数を数え",
+  "en": "Count the ＄ in ＊ min"
+ },
+ {
+  "off": 2592,
+  "jp": "数値を入力せよ。",
+  "en": "and enter the number."
+ },
+ {
+  "off": 2644,
+  "jp": "＊分以内に＄の写真を",
+  "en": "In ＊ min, photograph ＄"
+ },
+ {
+  "off": 2696,
+  "jp": "地上アングルから撮影せよ。（撮り直しは可能だ）",
+  "en": "at ground level. Retry OK"
+ },
+ {
+  "off": 2748,
+  "jp": "＊分以内に＃ｍ移動せよ。",
+  "en": "Move ＃m within ＊ min."
+ },
+ {
+  "off": 2852,
+  "jp": "ハンターボックスを＃箇所に設置した。",
+  "en": "＃ Hunter boxes were set."
+ },
+ {
+  "off": 2904,
+  "jp": "＊分以内にボックス脇にあるボタンを押せ。",
+  "en": "Push the buttons in ＊ min"
+ },
+ {
+  "off": 2956,
+  "jp": "＃個の宝箱を道路に置いた。",
+  "en": "＃ chests are on the road."
+ },
+ {
+  "off": 3008,
+  "jp": "＊分以内に探しだして、１個以上ゲットせよ。",
+  "en": "Get 1 or more in ＊ min."
+ },
+ {
+  "off": 3060,
+  "jp": "＊分以内に他のプレイヤーと一緒に",
+  "en": "In ＊ min, take a photo"
+ },
+ {
+  "off": 3112,
+  "jp": "ツーショット写真を撮れ。",
+  "en": "with another player."
+ },
+ {
+  "off": 3164,
+  "jp": "１個の宝箱を道路に置いた。",
+  "en": "1 chest is on the road."
+ },
+ {
+  "off": 3216,
+  "jp": "＊分以内に探しだしてゲットせよ。",
+  "en": "Find and get it: ＊ min."
+ },
+ {
+  "off": 3268,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3372,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3476,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3580,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3684,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3788,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3892,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 3996,
+  "jp": "−",
+  "en": "",
+  "keep": true
+ },
+ {
+  "off": 4152,
+  "jp": "失敗するとポイントが０にリセットされる。",
+  "en": "Fail: points reset to 0."
+ },
+ {
+  "off": 4256,
+  "jp": "失敗すると失格になる。注意せよ！",
+  "en": "Fail: you're out. Beware!"
+ },
+ {
+  "off": 4360,
+  "jp": "失敗するとハンターが放たれる。",
+  "en": "Fail: a Hunter is freed."
+ },
+ {
+  "off": 4464,
+  "jp": "失敗すると＠秒間動けなくなる。",
+  "en": "Fail: frozen for ＠ sec."
+ },
+ {
+  "off": 4516,
+  "jp": "成功すると１個につき",
+  "en": "Success: for each one,"
+ },
+ {
+  "off": 4568,
+  "jp": "毎秒加算ポイントが＠増える。",
+  "en": "points per sec go up ＠."
+ },
+ {
+  "off": 4620,
+  "jp": "成功すると１個につき",
+  "en": "Success: for each one,"
+ },
+ {
+  "off": 4672,
+  "jp": "＠ポイント加算される。",
+  "en": "＠ points are added."
+ },
+ {
+  "off": 4724,
+  "jp": "成功すると",
+  "en": "On success,"
+ },
+ {
+  "off": 4776,
+  "jp": "毎秒加算ポイントが＠増える。",
+  "en": "points per sec go up ＠."
+ },
+ {
+  "off": 4828,
+  "jp": "成功すると",
+  "en": "On success,"
+ },
+ {
+  "off": 4880,
+  "jp": "＠ポイント加算される。",
+  "en": "＠ points are added."
+ }
+]

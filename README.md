@@ -1,0 +1,50 @@
+# City Maker 3 × On the Run: English patch
+
+An English translation of the PSP game 街ingメーカー3×逃走中 (Machi-ing Maker 3 x Tousouchuu,
+ULJS00242). Dialogue, menus, system messages and interface art are in English, and X is the
+confirm button.
+
+This repository contains no game files. You need your own ISO of the original Japanese game.
+
+## Screenshots
+
+| | | |
+|---|---|---|
+| ![Title screen](screenshots/title.png) | ![The town, with the date, population, popularity and points panel](screenshots/town.png) | ![The town menu](screenshots/menu.png) |
+| ![The list of buildings to choose from](screenshots/build-list.png) | ![Details of a building before placing it](screenshots/building.png) | ![A conversation with the Boss](screenshots/dialogue.png) |
+| ![The Quarterly Report](screenshots/quarterly-report.png) | ![The On the Run menu with the controls](screenshots/on-the-run-menu.png) | ![The start of an On the Run round](screenshots/on-the-run.png) |
+
+## How to patch your game
+
+1. Open the [Releases page](../../releases/latest) and download two files into the same folder:
+   - `mm3t-english-data.zip` (the translation; do not unpack it)
+   - the patcher for your computer: `windows`, `macos` or `linux` (unpack this one)
+2. Give the patcher your ISO:
+   - **Windows:** drag the ISO onto `mm3t-english-patcher.exe`. If Windows says it
+     "protected your PC", choose *More info*, then *Run anyway* (the program is not signed).
+   - **macOS** (Apple-silicon Macs): right-click the program and choose *Open* the first time,
+     then drag the ISO into the window and press Enter.
+   - **Linux:** `./mm3t-english-patcher /path/to/game.iso`
+3. After about a minute the English game appears next to your ISO with `-patched` added to
+   its name. Your original file is not changed.
+
+Play the patched ISO in PPSSPP, or copy it to the `ISO` folder of a PSP with custom firmware.
+
+Nothing is installed on your computer. When the translation is updated, you only need the
+new `mm3t-english-data.zip`.
+
+**If it says the SHA-1 does not match:** your ISO is not the same dump the patch was made for
+(SHA-1 `cddb8a7dfba97462f7526a7c79b41ffba41337ff`), or it is already patched.
+
+## Licence
+
+The tools and the English translation are free software under the GNU General Public License,
+version 3 or later (see `LICENSE`). The executable decrypter follows GPL code from PPSSPP and
+libkirk.
+
+Not covered by that licence:
+
+- The font in `data/font/` is M PLUS Rounded 1c, under the SIL Open Font License (`data/font/OFL.txt`).
+- The game itself, its Japanese text (kept beside the English in `data/text/` so the tools can
+  match it) and its artwork belong to their owners. This is an unofficial fan translation, not
+  made or supported by the game's publishers.
