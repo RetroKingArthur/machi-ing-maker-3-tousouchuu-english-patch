@@ -5,7 +5,7 @@
 #
 # The version asked for must be the one in the VERSION file, in the form
 # X.Y.Z (semantic versioning), and must not be released yet. It builds main, then tags that
-# commit v<VERSION> and publishes the release with the four downloads and their SHA-256
+# commit <VERSION> (no "v" in front) and publishes the release with the four downloads and their SHA-256
 # checksums.
 name: release
 
@@ -45,8 +45,8 @@ jobs:
           fi
       - name: Not released yet
         run: |
-          if git ls-remote --exit-code --tags origin "refs/tags/v$(cat VERSION)" > /dev/null; then
-            echo "::error::v$(cat VERSION) is released already: change VERSION first"
+          if git ls-remote --exit-code --tags origin "refs/tags/$(cat VERSION)" > /dev/null; then
+            echo "::error::$(cat VERSION) is released already: change VERSION first"
             exit 1
           fi
 
@@ -70,7 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(cat VERSION)
-          gh release create "v$v" release/mm3t-english-* release/SHA256SUMS.txt \
+          gh release create "$v" release/mm3t-english-* release/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "City Maker 3 x On the Run: English patch $v" \
             --notes "Download two files into one folder: mm3t-english-data.zip (the translation; do not unpack it) and the patcher for your system (unpack that one). Then give the patcher your own ISO of the original game. The steps are in the README."
