@@ -3,11 +3,9 @@
 # rulesets:
 #
 #   "main: through pull requests"  no direct push, no force push, no delete;
-#       a change needs a pull request, and only admins may update main at
-#       all. No approval is asked for: GitHub does not let anyone approve
-#       their own pull request, and the owner is the only one who can merge.
-#       Admins bypass this one for pull requests only, so the owner merges
-#       but cannot push to main directly.
+#       a change needs a pull request. No approval is asked for: GitHub does
+#       not let anyone approve their own pull request, and on a personal
+#       repository the owner is the only one who can merge.
 #   "main: build passes"  the CI job "build" must pass. Nobody bypasses it.
 #
 # GitHub offers rulesets on a public repository, or on a private one with a
@@ -25,11 +23,10 @@ prs='{
   "target": "branch",
   "enforcement": "active",
   "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
-  "bypass_actors": [ { "actor_type": "RepositoryRole", "actor_id": 5, "bypass_mode": "pull_request" } ],
+  "bypass_actors": [],
   "rules": [
     { "type": "deletion" },
     { "type": "non_fast_forward" },
-    { "type": "update" },
     { "type": "pull_request", "parameters": {
         "required_approving_review_count": 0,
         "require_code_owner_review": false,
