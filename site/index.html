@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Maker 3 × On the Run: English patch</title>
+<meta name="description" content="An unofficial English translation of the PSP game 街ingメーカー3×逃走中 (Machi-ing Maker 3 x Tousouchuu, ULJS00242). One command turns your own ISO into an English one.">
+<meta name="theme-color" content="#34507a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="City Maker 3 × On the Run: English patch">
+<meta property="og:description" content="An unofficial English translation of the PSP game Machi-ing Maker 3 x Tousouchuu. One command turns your own ISO into an English one.">
+<meta property="og:image" content="https://simaitis-arturas.github.io/machi-ing-maker-3-tousouchuu-english-patch/screenshots/title.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23f7d21b' stroke='%23111' stroke-width='5'/%3E%3Cpath d='M21 21l22 22M43 21L21 43' stroke='%23111' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/MPLUSRounded1c-Medium-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // The visitor's colour, if they picked one, before the first paint.
+  try { document.documentElement.dataset.theme = localStorage.getItem("mm3t-colour") || "1"; } catch (e) { /* private mode */ }
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="device">
+    <figure class="psp" aria-label="Screenshots, shown on a PSP">
+      <img class="psp-photo" src="img/psp-1000.webp" width="1600" height="900" alt="">
+      <div class="psp-screen" id="screen">
+        <img class="is-on" src="screenshots/title.png" alt="Title screen" width="960" height="544">
+        <figcaption class="psp-caption" id="screen-caption">Title screen</figcaption>
+      </div>
+      <!-- The photo's own buttons, made pressable. Positions are shares of the photo's width and height. -->
+      <button class="hot pad" style="--x:14.3%;--y:23.4%" type="button" tabindex="-1" aria-hidden="true"></button>
+      <button class="hot pad" style="--x:12.0%;--y:40.2%" type="button" tabindex="-1" aria-hidden="true"></button>
+      <button class="hot pad" style="--x:8.3%;--y:31.2%" type="button" data-act="prev" aria-label="Previous screenshot"></button>
+      <button class="hot pad" style="--x:17.5%;--y:32.7%" type="button" data-act="next" aria-label="Next screenshot"></button>
+      <button class="hot face" style="--x:85.8%;--y:43.1%" type="button" data-act="theme" aria-label="Change the background colour"></button>
+      <button class="hot face" style="--x:79.6%;--y:51.8%" type="button" data-act="prev" aria-label="Previous screenshot"></button>
+      <button class="hot face" style="--x:90.3%;--y:54.8%" type="button" data-act="next" aria-label="Next screenshot"></button>
+      <button class="hot face" style="--x:83.6%;--y:63.7%" type="button" data-act="open" aria-label="View this screenshot full size"></button>
+      <button class="hot pill" style="--x:17.9%;--y:68.9%" type="button" data-act="home" aria-label="Show the Game section"></button>
+      <button class="hot pill" style="--x:63.7%;--y:83.2%" type="button" data-act="theme" aria-label="Change the background colour"></button>
+      <button class="hot pill" style="--x:69.6%;--y:85.2%" type="button" data-act="open" aria-label="View this screenshot full size"></button>
+    </figure>
+  </div>
+
+  <div class="panels">
+    <div class="xmb-tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" type="button" id="tab-game" aria-controls="game" aria-selected="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="22" rx="11"/><rect x="15" y="16.5" width="18" height="15" rx="1.5" class="cut"/><path d="M9 24h4M11 22v4" class="cut-line"/><circle cx="38" cy="22" r="1.4" class="cut"/><circle cx="38" cy="26" r="1.4" class="cut"/><circle cx="36" cy="24" r="1.4" class="cut"/><circle cx="40" cy="24" r="1.4" class="cut"/></svg>
+        <span>Game</span>
+      </button>
+      <button class="tab" role="tab" type="button" id="tab-photos" aria-controls="photos" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M9 35l10-12 7 8 5-5 8 9z" class="cut"/><circle cx="33" cy="17" r="3.5" class="cut"/></svg>
+        <span>Photo</span>
+      </button>
+      <button class="tab" role="tab" type="button" id="tab-install" aria-controls="install" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8v15h8L24 33 12 20h8z"/><path d="M5 30h7v8h24v-8h7v14H5z"/></svg>
+        <span>Install</span>
+      </button>
+      <button class="tab" role="tab" type="button" id="tab-help" aria-controls="help" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M18 18.5a6 6 0 1 1 9.2 5.1c-2.2 1.4-3.2 2.6-3.2 5V30" class="cut-line thick"/><circle cx="24" cy="36" r="2.4" class="cut"/></svg>
+        <span>Help</span>
+      </button>
+    </div>
+
+    <!-- GAME -->
+    <section class="panel" id="game" role="tabpanel" aria-labelledby="tab-game">
+      <h1>
+        <span class="t-en"><span class="nw">City Maker 3 <b class="x">×</b></span> <span class="nw">On the Run</span></span>
+        <span class="t-jp" lang="ja">街ingメーカー3×逃走中</span>
+      </h1>
+      <p class="lede">An English translation of <i>Machi-ing Maker 3 x Tousouchuu</i> for the PSP.</p>
+      <ul class="facts">
+        <li>Dialogue, menus, system messages and interface art in English</li>
+        <li><kbd class="btn-glyph">✕</kbd> confirms, <kbd class="btn-glyph">○</kbd> goes back</li>
+        <li>No game files: you patch your own ISO, the original is not changed</li>
+        <li>Plays in PPSSPP or on a PSP with custom firmware</li>
+      </ul>
+      <div class="actions">
+        <a class="xbtn primary" href="#install"><kbd class="btn-glyph">✕</kbd> Patch your game</a>
+        <a class="xbtn" href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch">Source on GitHub</a>
+      </div>
+    </section>
+
+    <!-- PHOTO -->
+    <section class="panel" id="photos" role="tabpanel" aria-labelledby="tab-photos">
+      <ol class="photo-grid" id="gallery">
+        <li><a href="screenshots/title.png" data-title="Title screen"><img src="screenshots/title.png" alt="Title screen" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/town.png" data-title="Your town"><img src="screenshots/town.png" alt="The town, with the date, population, popularity and points panel" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/menu.png" data-title="Town menu"><img src="screenshots/menu.png" alt="The town menu" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/build-list.png" data-title="Build list"><img src="screenshots/build-list.png" alt="The list of buildings to choose from" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/building.png" data-title="Building details"><img src="screenshots/building.png" alt="Details of a building before placing it" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/dialogue.png" data-title="Talking to the Boss"><img src="screenshots/dialogue.png" alt="A conversation with the Boss" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/quarterly-report.png" data-title="Quarterly Report"><img src="screenshots/quarterly-report.png" alt="The Quarterly Report" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/on-the-run-menu.png" data-title="On the Run menu"><img src="screenshots/on-the-run-menu.png" alt="The On the Run menu with the controls" loading="lazy" width="960" height="544"></a></li>
+        <li><a href="screenshots/on-the-run.png" data-title="On the Run"><img src="screenshots/on-the-run.png" alt="The start of an On the Run round" loading="lazy" width="960" height="544"></a></li>
+      </ol>
+      <p class="hint">Pick one to see it on the PSP. Press <kbd class="btn-glyph">✕</kbd> on the PSP for full size.</p>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="panel" id="install" role="tabpanel" aria-labelledby="tab-install">
+      <div class="os-pick" role="radiogroup" aria-label="Your computer">
+        <button type="button" role="radio" aria-checked="true" data-os="windows">Windows</button>
+        <button type="button" role="radio" aria-checked="false" data-os="macos">macOS</button>
+        <button type="button" role="radio" aria-checked="false" data-os="linux">Linux</button>
+      </div>
+      <ol class="steps">
+        <li>
+          <p>Download both into one folder. Unpack the patcher.</p>
+          <div class="dl-row">
+            <a class="dl" href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-data.zip">mm3t-english-data.zip</a>
+            <a class="dl" data-os="windows" href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-patcher-windows.zip">Patcher for Windows</a>
+            <a class="dl" data-os="macos" href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-patcher-macos.tar.gz">Patcher for macOS (Apple silicon)</a>
+            <a class="dl" data-os="linux" href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-patcher-linux.tar.gz">Patcher for Linux</a>
+          </div>
+        </li>
+        <li>
+          <p data-os="windows">Drag your ISO onto <code>mm3t-english-patcher.exe</code>. If Windows “protected your PC”, choose <i>More info</i>, then <i>Run anyway</i>.</p>
+          <p data-os="macos">Right-click <code>mm3t-english-patcher</code> and choose <i>Open</i> the first time. Drag the ISO into the window and press Enter.</p>
+          <p data-os="linux">Run <code>./mm3t-english-patcher /path/to/game.iso</code></p>
+        </li>
+        <li>
+          <p>About a minute later the English game appears next to your ISO, with <code>-patched</code> in its name.</p>
+        </li>
+      </ol>
+      <p class="hint">You need your own ISO of the Japanese game. Other files and checksums: <a href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/releases/latest">Releases</a>.</p>
+    </section>
+
+    <!-- HELP -->
+    <section class="panel" id="help" role="tabpanel" aria-labelledby="tab-help">
+      <div class="psp-dialog" role="note" aria-labelledby="sha-h">
+        <h3 id="sha-h">It says the SHA-1 does not match</h3>
+        <p>Your ISO is a different dump, or it is already patched. The patch expects:</p>
+        <p class="sha"><code id="sha">cddb8a7dfba97462f7526a7c79b41ffba41337ff</code> <button type="button" class="copy" data-copy="sha">Copy</button></p>
+      </div>
+      <dl class="qa">
+        <dt>Where do I play it?</dt>
+        <dd>In <a href="https://www.ppsspp.org/">PPSSPP</a>, or copy the patched ISO into the <code>ISO</code> folder of a PSP with custom firmware.</dd>
+        <dt>A new version came out</dt>
+        <dd>Download the new <code>mm3t-english-data.zip</code> and patch your original ISO again.</dd>
+        <dt>Found a typo or a bug?</dt>
+        <dd><a href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/issues">Open an issue</a> with a screenshot.</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  Unofficial fan translation, not affiliated with the game's publishers or Sony ·
+  <a href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/blob/main/LICENSE">GPL-3.0</a> ·
+  Font <a href="fonts/OFL.txt">OFL</a> ·
+  PSP photo: Evan-Amos, <a href="https://commons.wikimedia.org/wiki/File:Sony-PSP-1000-Body.png">public domain</a> ·
+  PSP is a trademark of Sony Interactive Entertainment
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Screenshot viewer">
+  <div class="viewer-top"><span id="viewer-title"></span><span id="viewer-count"></span></div>
+  <img id="viewer-img" alt="">
+  <div class="viewer-bottom">
+    <button type="button" data-v="prev"><span aria-hidden="true">◀</span> Previous</button>
+    <button type="button" data-v="close"><kbd class="btn-glyph">○</kbd> Back</button>
+    <button type="button" data-v="next">Next <span aria-hidden="true">▶</span></button>
+  </div>
+</dialog>
+
+<script src="xmb.js" defer></script>
+</body>
+</html>
