@@ -1,0 +1,55 @@
+# Publishes the introduction page in site/ to GitHub Pages, on every push to main
+# that changes it. The page uses the screenshots in screenshots/, so they are
+# copied in beside it rather than kept twice.
+#
+# Once, in the repository's Settings > Pages, set Source to "GitHub Actions".
+#
+# To look at the page locally, assemble the same folder and serve it:
+#
+#   rm -rf _site && cp -R site _site && cp -R screenshots _site/
+#   python3 -m http.server -d _site
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - screenshots/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Assemble the site
+        run: |
+          rm -rf _site
+          cp -R site _site
+          cp -R screenshots _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
