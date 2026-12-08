@@ -557,7 +557,9 @@ BUBBLE_OWN = [(0x088DD024, [jal(0x08867B20)], 'FUN_088dcfc8: the name'), (0x088D
               (0x088DDD38, [jal(0x08867B20), 0x24060024, 0x8EA4002C, jal(0x0886796C)], 'FUN_088ddbac: the name alone'),
               (0x088DDD88, [0x3C023F80, 0xAEA20190, 0xAEA20194, 0xAEA20198, 0x8EA4002C, 0x24C50068, 0x0E219EC8, 0x24060024,
                             0x8EA4002C, 0x0E219E5B, 0x24050001, 0x24020001, 0x10000004, 0xA2A201B8], 'FUN_088ddbac: the name alone, second copy')]
-BUBBLE_FRAME, BUBBLE_LINE = 120, 48            # the stack of 'extra'; where on it a line is written (36 characters)
+BUBBLE_FRAME, BUBBLE_LINE = 128, 48            # the stack of 'extra'; where on it a line is written (36 characters)
+assert BUBBLE_FRAME % 16 == 0                  # the game keeps sp a multiple of 16: the functions called from 'extra' store vectors on
+                                               # their stack (sv.q), which a real PSP refuses at any other address (PPSSPP does not mind)
 PLATE_LINE, TEXT_PITCH, BUBBLE_GAP = 24.0, 20.0, 2.0       # the plate's height for one line (its model is 182 by 24); a line; between the two plates
 HOME, HOME_LIMIT = 1372, 40                    # label string of ours (ui.json, "added"); the job search's limit
 HOME_AT, HOME_TWIN = 0x0886AFB0, 0x0886B03C    # FUN_0886afb0 (35 words), the same as FUN_0886b03c
