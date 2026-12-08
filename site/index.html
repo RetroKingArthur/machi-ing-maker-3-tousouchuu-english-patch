@@ -59,6 +59,10 @@
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8v15h8L24 33 12 20h8z"/><path d="M5 30h7v8h24v-8h7v14H5z"/></svg>
         <span>Install</span>
       </button>
+      <button class="tab" role="tab" type="button" id="tab-changes" aria-controls="changes" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="3"/><path d="M14 15h20M14 24h20M14 33h12" class="cut-line thick"/></svg>
+        <span>Changes</span>
+      </button>
       <button class="tab" role="tab" type="button" id="tab-help" aria-controls="help" aria-selected="false">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M18 18.5a6 6 0 1 1 9.2 5.1c-2.2 1.4-3.2 2.6-3.2 5V30" class="cut-line thick"/><circle cx="24" cy="36" r="2.4" class="cut"/></svg>
         <span>Help</span>
@@ -144,6 +148,39 @@
         <dt>Found a typo or a bug?</dt>
         <dd><a href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/issues">Open an issue</a> with a screenshot.</dd>
       </dl>
+    </section>
+
+    <!-- CHANGES -->
+    <section class="panel" id="changes" role="tabpanel" aria-labelledby="tab-changes">
+      <dl class="qa changes">
+        <dt>1.1.0 <span class="when">town information</span></dt>
+        <dd>
+          <ul class="facts">
+            <li>Walk up to a building and a second bubble appears under the game's own, with what the game never told you</li>
+            <li>Homes: how happy the family is, what it still requires (road, job, school, police, fire, clinic, shop, quiet), how many residents have a job and how many live there</li>
+            <li>Workplaces: opening hours, jobs filled, and how far it is from the last home you visited, out of the 40 squares a resident will travel</li>
+            <li>While a home's bubble is open, the workplaces its residents can reach blink green</li>
+            <li>Town Info: free homes, open jobs, and residents with and without work</li>
+            <li>Select Building: opening hours, and families and residents or jobs, on every row</li>
+            <li>The Boss's help topics now explain roads, job range and happiness</li>
+            <li>The patched ISO is 37&nbsp;MB instead of 181: the disc's firmware update and its padding are left out</li>
+          </ul>
+        </dd>
+        <dt>1.0.1 <span class="when">bug fix</span></dt>
+        <dd>
+          <ul class="facts">
+            <li>On a real PSP the Boss's list of help topics was centred and cut off after its first line</li>
+            <li>The autosave notice closes with <kbd class="btn-glyph">✕</kbd></li>
+          </ul>
+        </dd>
+        <dt>1.0.0 <span class="when">initial release</span></dt>
+        <dd>
+          <ul class="facts">
+            <li>Dialogue, menus, system messages and interface art in English, with <kbd class="btn-glyph">✕</kbd> to confirm</li>
+          </ul>
+        </dd>
+      </dl>
+      <p class="hint">Downloads for every version: <a href="https://github.com/simaitis-arturas/machi-ing-maker-3-tousouchuu-english-patch/releases">Releases</a>.</p>
     </section>
   </div>
 </main>
