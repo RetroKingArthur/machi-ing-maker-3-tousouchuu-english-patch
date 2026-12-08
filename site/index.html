@@ -55,6 +55,10 @@
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M9 35l10-12 7 8 5-5 8 9z" class="cut"/><circle cx="33" cy="17" r="3.5" class="cut"/></svg>
         <span>Photo</span>
       </button>
+      <button class="tab" role="tab" type="button" id="tab-features" aria-controls="features" aria-selected="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6.2 12.6 13.8 2-10 9.8 2.4 13.8L24 35.6 11.6 42.2 14 28.4 4 18.6l13.8-2z"/></svg>
+        <span>Features</span>
+      </button>
       <button class="tab" role="tab" type="button" id="tab-install" aria-controls="install" aria-selected="false">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8v15h8L24 33 12 20h8z"/><path d="M5 30h7v8h24v-8h7v14H5z"/></svg>
         <span>Install</span>
@@ -104,6 +108,33 @@
       <p class="hint">Pick one to see it on the PSP. Press <kbd class="btn-glyph">✕</kbd> on the PSP for full size.</p>
     </section>
 
+    <!-- FEATURES -->
+    <section class="panel" id="features" role="tabpanel" aria-labelledby="tab-features">
+      <dl class="qa changes features">
+        <dt>In both editions</dt>
+        <dd>
+          <ul class="facts">
+            <li>Dialogue, menus, system messages and interface art in English <span class="ver">since 1.0.0</span></li>
+            <li><kbd class="btn-glyph">✕</kbd> confirms, <kbd class="btn-glyph">○</kbd> goes back <span class="ver">since 1.0.0</span></li>
+            <li>A 37&nbsp;MB ISO instead of 181: the disc's firmware update and its padding are left out <span class="ver">since 1.1.0</span></li>
+          </ul>
+        </dd>
+        <dt>Only in <q>Translation + town info</q></dt>
+        <dd>
+          <ul class="facts">
+            <li><b>Second bubble on homes:</b> how happy the family is, what it still requires (road, job, school, police, fire, clinic, shop, quiet), how many residents have a job and how many live there <span class="ver">since 1.1.0</span></li>
+            <li><b>Second bubble on workplaces:</b> opening hours, jobs filled, and the distance from the last home you visited, out of the 40 squares a resident will travel <span class="ver">since 1.1.0</span></li>
+            <li><b>Office Building:</b> employees counted across all its floors <span class="ver">since 1.1.0</span></li>
+            <li><b>Job range:</b> while a home's bubble is open, the workplaces its residents can reach blink green <span class="ver">since 1.1.0</span></li>
+            <li><b>Town Info:</b> free homes, open jobs, and residents with and without work <span class="ver">since 1.1.0</span></li>
+            <li><b>Select Building:</b> opening hours, and families and residents or jobs, on every row <span class="ver">since 1.1.0</span></li>
+            <li><b>The Boss's help topics</b> explain roads, job range and happiness <span class="ver">since 1.1.0</span></li>
+          </ul>
+        </dd>
+      </dl>
+      <p class="hint">The choice of edition came in 1.2.0. What changed in each version is under <a href="#changes">Changes</a>.</p>
+    </section>
+
     <!-- INSTALL -->
     <section class="panel" id="install" role="tabpanel" aria-labelledby="tab-install">
       <div class="os-pick" role="radiogroup" aria-label="Your computer">
@@ -118,7 +149,7 @@
             <a class="dl" href="https://github.com/RetroKingArthur/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-data-plus.zip">Translation + town info</a>
             <a class="dl" href="https://github.com/RetroKingArthur/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-data.zip">Translation only</a>
           </div>
-          <p class="hint"><b>Translation + town info</b> adds what the game never showed: a second bubble on buildings (happiness, what a home requires, jobs, opening hours) and extra Town Info figures. <b>Translation only</b> is the game as it was made, in English.</p>
+          <p class="hint"><b>Translation + town info</b> adds what the game never showed: a second bubble on buildings (happiness, what a home requires, jobs, opening hours) and extra Town Info figures; the full list is under <a href="#features">Features</a>. <b>Translation only</b> is the game as it was made, in English.</p>
           <div class="dl-row">
             <a class="dl" data-os="windows" href="https://github.com/RetroKingArthur/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-patcher-windows.zip">Patcher for Windows</a>
             <a class="dl" data-os="macos" href="https://github.com/RetroKingArthur/machi-ing-maker-3-tousouchuu-english-patch/releases/latest/download/mm3t-english-patcher-macos.tar.gz">Patcher for macOS (Apple silicon)</a>
@@ -148,7 +179,7 @@
         <dt>Where do I play it?</dt>
         <dd>In <a href="https://www.ppsspp.org/">PPSSPP</a>, or copy the patched ISO into the <code>ISO</code> folder of a PSP with custom firmware.</dd>
         <dt>A new version came out</dt>
-        <dd>Download the new <code>mm3t-english-data.zip</code> and patch your original ISO again.</dd>
+        <dd>Download the new translation file and patch your original ISO again.</dd>
         <dt>Found a typo or a bug?</dt>
         <dd><a href="https://github.com/RetroKingArthur/machi-ing-maker-3-tousouchuu-english-patch/issues">Open an issue</a> with a screenshot.</dd>
       </dl>
