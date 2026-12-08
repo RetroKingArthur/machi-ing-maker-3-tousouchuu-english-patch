@@ -177,7 +177,7 @@ home shows that count, the other way up and in hundredths: "Happy: 78%" (100% no
 starts at 60% and quickens at 21%). A block of flats shows the worst of its families.
 'mood' (mood_routine) writes it; it lives in the 76 words FUN_088dee18 no longer needs
 (section 6). "Happy" is a string of our own in ui.json (offset 1388).
-What the complaints are is on the line as well. A home's record keeps a set of flags (+0x18,
+What the complaints are is on a line of its own under that. A home's record keeps a set of flags (+0x18,
 16 bits) beside the count: a complaint sets its flag (FUN_08885914, which also adds to the
 count) and the flag is cleared when the need is met (FUN_088857f0). Each has a short word:
   bit 0   Door    the square in front of the entrance is not grass, sidewalk or road
@@ -194,13 +194,18 @@ count) and the flag is cleared when the need is met (FUN_088857f0). Each has a s
   bit 10  Noise   a factory at work within 20 squares
 (bits 8 and 9 are set through the table of trips at 0x08901764, purposes 10 and 5, which are
 also the numbers of the groups of buildings searched; bit 15 marks a home that has just
-stopped blinking.) The words follow the figure, in that order, for a block of flats those of
-all its families together: "Happy|58% Road Job". The line holds 32 characters: a word that
-is not the last must end by the 30th character, and when one does not fit, " +" stands for
-it and the rest. The game sets a flag only while the count is under 100, so a home that is
-already blinking may have a complaint that is not named.
+stopped blinking.) The line is "Require|Police, Shop": a label, then the words in that order
+with ", " between them, for a block of flats those of all its families together. A home with
+no flag set has no such line. The line holds 32 characters: a word that is not the last must
+end by the 30th character, and when one does not fit, " +" stands for it and the rest
+("Require|School, Police, Clinic +"); at least three words are always shown, at most four.
+The game sets a flag only while the count is under 100, so a home that is already blinking
+may have a complaint that is not named.
 The words are one string of ours in ui.json (offset 1336), one word for each bit from 0 up
-with '/' between them (so nothing for bits 4 and 5).
+with '/' between them (so nothing for bits 4 and 5); "Require" is another (offset 1352).
+'needs' writes the line: it begins in the place of FUN_088dd53c (21 words), a name-only popup
+that nothing calls, jumps or points to (FUN_088ddbac has its instructions in line), and goes
+on after 'mood'.
 
 9. Opening hours, and what a building holds, before it is built.
 A building type has an opening and a closing hour (type + 0x94 and + 0x95, from the building
@@ -240,17 +245,18 @@ at the same place at the top of the screen: the plate's middle at (240, 42), fro
 high through its y scale (popup + 0x194; the sprite is at popup + 0x40, its x and y at + 0x170
 and + 0x174, its matrix at + 0xC0), and the lines are 20 apart around its middle.
 Everything this tool adds to the popup is on a second plate under the first, drawn with the
-same sprite, with one or two lines of its own; the first is left exactly as the game makes it.
-    a house, flats     "Happy|78% Road Job"                 (section 8)
+same sprite, with one to three lines of its own; the first is left exactly as the game makes it.
+    a house, flats     "Happy|78%"                          (section 8)
+                       "Require|Road, Job"                  (section 8; only if a complaint flag is set)
                        "Employment|3/4 Residents|5/8"       (section 4; only if someone looks for work)
     a shop, workplace  "9-23  Jobs|2/2  Home|23/40"         (sections 9, 4, 5; each part only if it applies)
     Office Building    "9-17  Home|23/40"
                        "Employees|12/16"
     anything else      a line if it has hours (a park: "24h"), or no second bubble at all
-  - The popup's texts are an array of three (0x90 bytes each, popup + 0x2C). It is made five:
+  - The popup's texts are an array of three (0x90 bytes each, popup + 0x2C). It is made six:
     eight numbers change, the room asked for and the count where the texts are constructed
     (FUN_088de3b4), made and cleared (FUN_088ddbac), drawn (FUN_088dde50) and freed (twice
-    in FUN_088dd87c, once in FUN_088ddb04). So the game itself makes the two new texts like the
+    in FUN_088dd87c, once in FUN_088ddb04). So the game itself makes the three new texts like the
     others, clears them whenever the popup is filled again, draws them (a text with no line
     is not drawn) and frees them when the popup closes.
   - Filling: the last thing FUN_088ddbac does to a popup is to call FUN_0889e308, which builds
@@ -259,14 +265,15 @@ same sprite, with one or two lines of its own; the first is left exactly as the 
     into the texture), and then, if there is a line ('place'): puts the plate where the second
     one belongs, y = y + 12 * (lines of the first + lines of the second) + 2 and that many
     lines high, has FUN_0889e308 build the matrix, saves it (ALT2, 16 words), puts the plate
-    back, and sets the two texts' positions (the middle of the second plate; half a line up
-    and down for two lines). It ends in the call it replaced, so the plate is as the game
+    back, and sets the new texts' positions (the first half a line above the middle of the
+    second plate for each line after it, the others a line apart below it). It ends in the call it replaced, so the plate is as the game
     leaves it.
   - Drawing: FUN_088dde50 draws the plate and then calls the function that starts the texts.
     That call goes through 'plate': if the fourth text has a line, the plate's colour words
     are put in the list again and the plate is drawn once more with the saved matrix, as
-    the dialogue box's name plate is in section 1. The texts follow, all five.
-The second plate ends at y = 128 at most (three lines above, two below); the screen is 272.
+    the dialogue box's name plate is in section 1. The texts follow, all six.
+The second plate ends at y = 140 at most (a house: two lines above, three below; three and
+three would end at 152); the screen is 272.
 Room: 'extra' and 'plate' after the shops' line (section 4); 'line' just below the points text;
 'count' after the list's buffer (section 9); 'mood' where it was (section 8); 'place' in the
 place of FUN_08835374 (51 words), which is the same, byte for byte, as FUN_088352a8 before it
@@ -535,14 +542,15 @@ LINE = 96                                      # the shops' line on the stack of
 BUBBLE_HOOK = (0x088DDDD0, 0x0C000000 | REBUILD >> 2)      # FUN_088ddbac: jal REBUILD when the popup has been filled (a0 popup; delay slot a1 = its plate)
 TEXT_BEGIN = 0x08867884                        # (display list) -> display list: the settings for drawing texts
 PLATE_HOOK = (0x088DE058, 0x0C000000 | TEXT_BEGIN >> 2)    # FUN_088dde50: jal TEXT_BEGIN when the plate has been drawn (a0 the list, s1 popup)
-BUBBLE_TEXTS = [(0x088DE3FC, 0x240401C0, 0x240402E0, 'room for the texts: 0x10 + 5 * 0x90'),       # the popup's texts: 3 -> 5
-                (0x088DE41C, 0x24080003, 0x24080005, 'texts constructed'),
-                (0x088DDCB8, 0x2A820003, 0x2A820005, 'texts made'),
-                (0x088DDCDC, 0x2A220003, 0x2A220005, 'texts cleared'),
-                (0x088DE07C, 0x2A630003, 0x2A630005, 'texts drawn'),
-                (0x088DD8C8, 0x2A420003, 0x2A420005, 'texts freed (the building entered)'),
-                (0x088DD96C, 0x2A420003, 0x2A420005, 'texts freed (the popup closed)'),
-                (0x088DDB34, 0x2A220003, 0x2A220005, 'texts freed (the player walked away)')]
+BUBBLE_MORE = 3                                # lines of the second bubble: the popup's texts are 3 + 3
+BUBBLE_TEXTS = [(0x088DE3FC, 0x240401C0, 0x24040370, 'room for the texts: 0x10 + 6 * 0x90'),       # the popup's texts: 3 -> 6
+                (0x088DE41C, 0x24080003, 0x24080006, 'texts constructed'),
+                (0x088DDCB8, 0x2A820003, 0x2A820006, 'texts made'),
+                (0x088DDCDC, 0x2A220003, 0x2A220006, 'texts cleared'),
+                (0x088DE07C, 0x2A630003, 0x2A630006, 'texts drawn'),
+                (0x088DD8C8, 0x2A420003, 0x2A420006, 'texts freed (the building entered)'),
+                (0x088DD96C, 0x2A420003, 0x2A420006, 'texts freed (the popup closed)'),
+                (0x088DDB34, 0x2A220003, 0x2A220006, 'texts freed (the player walked away)')]
 # The calls on the first bubble that earlier versions of this tool sent through routines of ours: they must be the game's own.
 BUBBLE_OWN = [(0x088DD024, [jal(0x08867B20)], 'FUN_088dcfc8: the name'), (0x088DD134, [jal(0x08867B20)], 'FUN_088dcfc8: the status word'),
               (0x088DD5E8, [jal(0x08867B20)], 'FUN_088dd590: the name'), (0x088DD794, [jal(0x0886796C)], 'FUN_088dd590: the second line'),
@@ -561,6 +569,8 @@ GREEN_POPUP = GREEN_AT + 4 * (GREEN_WORDS - 1) # one word: the popup object that
 ALT2 = GREEN_AT + 4 * 80                       # the second plate's matrix (16 words), in the spare words after the green routine (76 of 120)
 assert ALT2 % 16 == 0                          # see ALT
 PLACE2_AT, PLACE2_WORDS = GREEN_AT + 4 * 96, 23        # the second half of 'place', after the matrix
+NEEDS_AT, NEEDS_WORDS, NEEDS_SHA1 = 0x088DD53C, 21, 'ff3a05f1ee9d653c40415f3079309b1aedba4e74'      # FUN_088dd53c, an unused name-only popup (FUN_088dcf74 is the same): the start of 'needs'
+REQUIRE = 1352                                 # label string of ours (ui.json, "added")
 HOMES = (6, 10)                                # kinds of home: the first, how many
 hi16 = lambda addr: (addr + 0x8000) >> 16 & 0xFFFF     # for lui, when the low half is used as a signed offset
 lo16 = lambda addr: addr & 0xFFFF
@@ -603,8 +613,8 @@ def jobs_routine():
     at the end of FUN_088ddbac, when the game has filled the popup: s5 popup, s6 the building's
     record; s0-s4 are free there (the function only restores them afterwards). It ends in that
     call. Throughout: s0 popup, s1 where the next character goes, s2 the building's type, s3
-    the text the next line goes to (from the first text: 0x1B0 the fourth, 0x240 the fifth,
-    0x2D0 both are used), s4 the return address of 'line' and of 'mood'.
+    how many lines the second bubble has so far (the next goes to the fourth text, the fifth,
+    the sixth), s4 the return address of 'line', 'mood' and 'needs'.
     Its stack: 0, 4 residents and room for them, then the plate's own place and height; 8 where
     the second plate is; 12 the text of 'line'; 24 for 'mood'; 32..43 for 'item'; 44 ra;
     48..119 the line being written (36 characters; the longest are 32).
@@ -658,14 +668,14 @@ def jobs_routine():
             move(A2, A3), beq(ZERO, ZERO, 'number'), li(A3, -1),
             'done', JR_RA, NOP,
             # --- the second bubble ---
-            'extra', addiu(SP, SP, -BUBBLE_FRAME), sw(RA, 44, SP), move(S0, S5), addiu(S1, SP, BUBBLE_LINE), li(S3, 3 * 0x90),
+            'extra', addiu(SP, SP, -BUBBLE_FRAME), sw(RA, 44, SP), move(S0, S5), addiu(S1, SP, BUBBLE_LINE), li(S3, 0),
             lw(T0, 0x20, S0), lw(T2, 0, T0), lw(T2, 0xC, T2), lbu(T8, 0, S6), sll(T9, T8, 2), addu(T2, T2, T9), lw(S2, 0, T2),    # the type
             addiu(T8, T8, -HOMES[0]), sltiu(T2, T8, HOMES[1]), beq(T2, ZERO, 'work'), NOP,
-            jal(MOOD_AT), move(T0, S6),                                 # a home: "Happy|78% Road Job" (t8 is still its kind less 6)
-            jal(line_at), NOP,
+            jal(MOOD_AT), move(T0, S6),                                 # a home: "Happy|78%" (t8 is still its kind less 6),
+            jal(NEEDS_AT), NOP,                                         # "Require|Road, Job"; each gives its line to a text
             lbu(V1, 0, S6), slti(V1, V1, 10), xori(V1, V1, 1),          # kinds 6-9 a house, 10-15 a block of flats
             jal(count_at), move(A3, S6),
-            beq(T7, ZERO, 'place'), sw(A2, 0, SP),                      # nobody looks for work: no second line
+            beq(T7, ZERO, 'place'), sw(A2, 0, SP),                      # nobody looks for work: no such line
             sw(V0, 4, SP), move(A2, T6), move(A3, T7), call('item'), li(A1, EMPLOYMENT),        # "Employment|n/m"
             li(V1, 0x20), sh(V1, 0, S1), addiu(S1, S1, 2),
             lw(A2, 0, SP), lw(A3, 4, SP), call('item'), li(A1, RESIDENTS),                      # " Residents|r/c"
@@ -682,7 +692,7 @@ def jobs_routine():
             beq(T7, ZERO, 'place'), move(A2, T6),
             move(A3, T7), call('item'), li(A1, EMPLOYEES),              # "Employees|n/m"
             'last', jal(line_at), NOP,
-            'place', j(place_at), li(T0, 3 * 0x90),
+            'place', j(place_at), NOP,
             # --- the second plate, drawn ---
             'plate', lw(T0, 0x2C, S1), lw(T0, 3 * 0x90 + 0x1C, T0), bne(T0, ZERO, 'two'), lw(T1, 0x1A0, S1),
             j(TEXT_BEGIN), NOP,                                         # no fourth text: as it was
@@ -696,9 +706,10 @@ def jobs_routine():
     line = link(['line', move(S4, RA), sh(ZERO, 0, S1), addiu(A1, SP, BUBBLE_LINE - 2),
             'lead', addiu(A1, A1, 2), lhu(T0, 0, A1), xori(T1, T0, 0x20), beq(T1, ZERO, 'lead'), addiu(S1, SP, BUBBLE_LINE),    # spaces in front
             beq(T0, ZERO, 'lined'), lw(A0, 0x2C, S0),                   # nothing written: no line
-            addu(A0, A0, S3), sw(A0, 12, SP), jal(TEXT_FLAGS), li(A2, 0x24),
+            sll(T0, S3, 7), sll(T1, S3, 4), addu(A0, A0, T0), addu(A0, A0, T1), addiu(A0, A0, 3 * 0x90),      # the fourth text, and on
+            sw(A0, 12, SP), jal(TEXT_FLAGS), li(A2, 0x24),
             lw(A0, 12, SP), jal(TEXT_RENDER), li(A1, 1),
-            addiu(S3, S3, 0x90),
+            addiu(S3, S3, 1),
             'lined', jr(S4), NOP])
     count = link(['count', slti(T9, V1, 2), lw(T0, 0x20, S0), lui(T8, hi16(LATCH)), beq(T9, ZERO, 'noted'), lui(AT, 1),
             sw(A3, lo16(LATCH), T8), sw(T0, lo16(LATCH + 4), T8),       # a home: the last one the player walked up to
@@ -723,15 +734,15 @@ def jobs_routine():
             sll(T8, T1, 5), sll(T9, T1, 2), subu(T8, T8, T9),
             bne(T1, ZERO, 'unit'), addu(A3, T8, AT),
             'counted', JR_RA, NOP])
-    # t0 = 0x1B0 (set where 'extra' jumps here). The plate is 24 high a line and the lines are 20 apart.
-    assert all(f32(x) & 0xFFFF == 0 for x in (PLATE_LINE / 2, BUBBLE_GAP, TEXT_PITCH / 2, TEXT_PITCH))
-    place = link(['place', beq(S3, T0, 'none'), xori(T1, S3, 4 * 0x90),         # no line: no second bubble
-            lui(T2, 0x3F80), lui(T3, 0x4000), movn(T2, T3, T1),         # its lines, 1.0 or 2.0
+    # The plate is 24 high a line and the lines are 20 apart.
+    assert all(f32(x) & 0xFFFF == 0 for x in (PLATE_LINE / 2, BUBBLE_GAP, TEXT_PITCH / 2))
+    place = link(['place', beq(S3, ZERO, 'none'), mtc1(S3, 1),                 # no line: no second bubble
+            cvt_s_w(1, 1),                                              # its lines, 1.0 to 3.0
             lw(T4, 0x174, S0), lw(T5, 0x194, S0), sw(T4, 0, SP), sw(T5, 4, SP),        # the plate's y and height (in lines)
-            mtc1(T4, 4), mtc1(T5, 0), mtc1(T2, 1), add_s(2, 0, 1),
+            mtc1(T4, 4), mtc1(T5, 0), add_s(2, 0, 1),
             lui(T0, f32(PLATE_LINE / 2) >> 16), mtc1(T0, 3), mul_s(2, 2, 3),           # half of both plates' heights,
             lui(T0, f32(BUBBLE_GAP) >> 16), mtc1(T0, 3), add_s(2, 2, 3), add_s(2, 2, 4),       # the gap: the second plate's y
-            swc1(2, 0x174, S0), sw(T2, 0x194, S0), swc1(2, 8, SP),
+            swc1(2, 0x174, S0), swc1(1, 0x194, S0), swc1(2, 8, SP),
             move(A0, S0), jal(REBUILD), addiu(A1, S0, 0x40),            # the plate's matrix as it would be there,
             addiu(T1, S0, 0xC0), *la(T5, ALT2), addiu(T6, T5, 64),
             'copy', lw(T7, 0, T1), addiu(T1, T1, 4), addiu(T5, T5, 4), bne(T5, T6, 'copy'), sw(T7, -4 & 0xFFFF, T5),      # saved;
@@ -739,11 +750,11 @@ def jobs_routine():
             'none', lw(RA, 44, SP), move(A0, S5), addiu(A1, S5, 0x40), j(REBUILD), addiu(SP, SP, BUBBLE_FRAME)])   # the replaced call
     none_at = place_at + 4 * (len(place) - 5)
     place2 = link([lwc1(13, 8, SP), lwc1(12, 0x170, S0), mtc1(ZERO, 14),
-            xori(T1, S3, 4 * 0x90), beq(T1, ZERO, 'one'), lui(T0, f32(TEXT_PITCH / 2) >> 16),
-            mtc1(T0, 1), sub_s(13, 13, 1),                              # two lines: the first half a line up
-            'one', lw(A0, 0x2C, S0), jal(SET_POS), addiu(A0, A0, 3 * 0x90),
-            lui(T0, f32(TEXT_PITCH) >> 16), mtc1(T0, 1), add_s(13, 13, 1),
-            lw(A0, 0x2C, S0), jal(SET_POS), addiu(A0, A0, 4 * 0x90),    # the second a line below it
+            addiu(T1, S3, -1), mtc1(T1, 1), cvt_s_w(1, 1), lui(T0, f32(TEXT_PITCH / 2) >> 16), mtc1(T0, 2), mul_s(1, 1, 2),
+            sub_s(13, 13, 1), add_s(3, 2, 2),                           # the first line: half a line up for each line after it
+            lw(A0, 0x2C, S0), addiu(A0, A0, 3 * 0x90), li(T1, BUBBLE_MORE),
+            'text', jal(SET_POS), NOP,                                  # (it changes no register)
+            add_s(13, 13, 3), addiu(T1, T1, -1), bne(T1, ZERO, 'text'), addiu(A0, A0, 0x90),      # the next a line below
             j(none_at), NOP])
     code = link_at(prog, JOBS_AT)
     where = lambda label: JOBS_AT + 4 * [x for x in prog if not isinstance(x, str) or x == label].index(label)
@@ -779,7 +790,7 @@ INFO_COUNTS = [(0x088DFCC8, 0x24040D00, 0x24041180, 'room for the texts: 0x10 + 
                (0x088DF2FC, 0x2A220017, 0x2A22001F, 'texts freed'),
                (0x088DFA50, 0x2A420017, 0x2A42001F, 'texts freed (second place)')]
 FREE_HOMES, OPEN_JOBS, UNEMPLOYED, EMPLOYED = 1172, 1184, 1188, 1192       # label strings of ours (ui.json, "added")
-JOBLESS_AT, JOBLESS_WORDS, JOBLESS_SHA1 = 0x088DCF74, 21, 'ff3a05f1ee9d653c40415f3079309b1aedba4e74'     # FUN_088dcf74: an unused name-only popup (FUN_088dd53c after FUN_088dcfc8 is another copy, left as it is)
+JOBLESS_AT, JOBLESS_WORDS, JOBLESS_SHA1 = 0x088DCF74, 21, 'ff3a05f1ee9d653c40415f3079309b1aedba4e74'     # FUN_088dcf74: an unused name-only popup (FUN_088dd53c is another copy: section 8)
 INFO_ROOM = 223                                # words of FUN_088dee18's place for info_routine; the rest is section 8's
 INFO_ROW_Y, INFO_LABEL_X, INFO_PITCH, INFO_VALUE_X = 140.0, 100, 140, (152, 298, 438, 438)     # three on a row of their
 # own above "Population" and "Households" (y 160; the targets above are at 80 and 110), made the same way: a label and
@@ -971,19 +982,23 @@ mult = lambda rs, rt: 0x00000018 | rs << 21 | rt << 16
 movn = lambda rd, rs, rt: 0x0000000B | rs << 21 | rt << 16 | rd << 11       # rd = rs if rt is not zero
 
 def mood_routine(at):
-    """-> the words for MOOD_AT. Called by 'extra' (jobs_routine) for a home: s0 popup, t0 the
-    building's record, t8 its kind less 6, s1 where the line goes; on return s1 is its end. Writes "Happy|n%":
+    """-> the words for MOOD_AT and for NEEDS_AT. Both are called by 'extra' (jobs_routine) for a
+    home, write a line where s1 is, and end in 'line' (LINE_AT), which gives it to the next
+    text and returns to the caller. s0 popup; s4 keeps ra; on the caller's stack 24 the flags,
+    32..43 for 'item' (at['item']), which writes a label and a number.
+    'mood' (MOOD_AT; t0 the building's record, t8 its kind less 6) writes "Happy|n%":
     n = (255 - m) * 100 / 255, m the record's count of complaints (+0x15: the building blinks
     red from 100, faster from 200, so from 60% and 21% down); for a block of flats the worst of
-    its families' records (chained at +0xC, as the red blinking takes it, FUN_0889080c).
-    After the figure come the words for the complaint flags (+0x18; for a block of flats those
-    of all its records): a space and the word for each bit that is set, taken from the string
-    NEEDS. A word must end within MOOD_LINE characters, and MOOD_MORE sooner if a flag is left
-    after it; when one does not fit, " +" is written in its place and that is the end.
-    'item' (at['item']) writes the label and the number. Uses s4 for ra and the caller's
-    stack: 24 the flags, 32..43 for 'item'. One character may be written past MOOD_LINE before the
-    length is looked at; the caller's line has room (BUBBLE_FRAME)."""
-    assert BUBBLE_LINE + 2 * (MOOD_LINE + 2) <= BUBBLE_FRAME
+    its families' records (chained at +0xC, as the red blinking takes it, FUN_0889080c). It
+    leaves the complaint flags (+0x18; for a block of flats those of all its records).
+    'needs' (NEEDS_AT, after 'mood'; it goes on into the words after 'mood' here) writes
+    "Require|" and the word for each flag that is set, taken from the string NEEDS, with ", "
+    between them; nothing at all, and no line, if no flag is set. A word must end within
+    MOOD_LINE characters, and MOOD_MORE sooner if a flag is left after it; when one does not
+    fit, " +" is written over the ", " before it and that is the end. One character may be
+    written past MOOD_LINE before the length is looked at, and a separator after that; the
+    caller's line has room (BUBBLE_FRAME)."""
+    assert BUBBLE_LINE + 2 * (MOOD_LINE + 3) <= BUBBLE_FRAME
     prog = ['mood', move(S4, RA), lui(AT, 1),
             lw(T4, 0x20, S0), ori(AT, AT, 0x54), addu(T4, T4, AT),      # the town's buildings
             move(A2, ZERO), move(A3, ZERO),
@@ -997,24 +1012,31 @@ def mood_routine(at):
             li(T5, 255), subu(A2, T5, A2), li(T6, 100), mult(A2, T6), mflo(A2), div(A2, T5), mflo(A2),
             li(A1, HAPPY), jal(at['item']), li(A3, -1),                 # "Happy|n"
             li(T3, 0x25), sh(T3, 0, S1), addiu(S1, S1, 2),              # "%"
-            lw(A0, 4, S0), jal(GET_STRING), li(A1, NEEDS),              # v0: the words
-            lw(T6, 24, SP), addiu(T9, SP, BUBBLE_LINE + 2 * (MOOD_LINE - MOOD_MORE)),      # t9: where a word must end if more follow
-            # t6 the flags not yet looked at (bit 0: the one this word is for), v0 the next character of the words
+            'end', j(LINE_AT), move(RA, S4),                            # the line goes to its text
+            # t6 the flags not yet looked at (bit 0: the one this word is for), v0 the next character of the words,
+            # t9 where a word must end if more follow
             'word', beq(T6, ZERO, 'end'), srl(T2, T6, 1),
             sltiu(T2, T2, 1), sll(T2, T2, 2), addu(T4, T9, T2),        # t4: where this word must end (the last may use the whole line)
-            andi(T7, T6, 1), sll(T7, T7, 1),                           # flag clear: the word is written and not kept
-            move(T5, S1), li(T3, 0x20),                                # a space, then the word
-            'char', sh(T3, 0, S1), 'on', addu(S1, S1, T7),
-            sltu(T2, T4, S1), bne(T2, ZERO, 'over'), lhu(T3, 0, V0),
-            addiu(V0, V0, 2), beq(T3, ZERO, 'end'), xori(T2, T3, 0x2F),       # the end of the words; '/' the end of this one
-            bne(T2, ZERO, 'on'), sh(T3, 0, S1),                        # (the '/' is written too, and then written over)
-            beq(ZERO, ZERO, 'word'), srl(T6, T6, 1),
-            'over', move(S1, T5), li(T3, 0x20), sh(T3, 0, S1), li(T3, 0x2B), sh(T3, 2, S1), addiu(S1, S1, 2 * MOOD_MORE),     # " +" where the word began
-            'end', jr(S4), NOP]
+            andi(T7, T6, 1), sll(T7, T7, 1), move(T5, S1),             # flag clear: the word is written and not kept
+            'char', lhu(T3, 0, V0), addiu(V0, V0, 2), beq(T3, ZERO, 'end'), xori(T2, T3, 0x2F),       # the end of the words; '/' the end of this one
+            beq(T2, ZERO, 'sep'), sh(T3, 0, S1),                       # (the '/' is written too, and then written over)
+            addu(S1, S1, T7), sltu(T2, T4, S1), beq(T2, ZERO, 'char'), NOP,
+            addiu(S1, T5, -2 * MOOD_MORE), li(T3, 0x20), sh(T3, 0, S1), li(T3, 0x2B), sh(T3, 2, S1),      # too long: " +" over the ", " before it
+            beq(ZERO, ZERO, 'end'), addiu(S1, S1, 2 * MOOD_MORE),
+            'sep', srl(T6, T6, 1), beq(T6, ZERO, 'end'), li(T3, 0x2C),  # more follow: ", " (kept if this word was)
+            sh(T3, 0, S1), li(T3, 0x20), sh(T3, 2, S1), sll(T7, T7, 1), beq(ZERO, ZERO, 'word'), addu(S1, S1, T7)]
+    needs = link([lw(T6, 24, SP), bne(T6, ZERO, 'some'), move(S4, RA),
+            JR_RA, NOP,                                                 # no flag: no line
+            'some', li(A1, REQUIRE), li(A2, 0), jal(at['item']), li(A3, -1),   # "Require|0",
+            addiu(S1, S1, -2),                                          # without the 0 ('item' always writes a number)
+            lw(A0, 4, S0), jal(GET_STRING), li(A1, NEEDS),              # v0: the words
+            lw(T6, 24, SP), j(MOOD_AT + 4 * [x for x in prog if not isinstance(x, str) or x == 'word'].index('word')),
+            addiu(T9, SP, BUBBLE_LINE + 2 * (MOOD_LINE - MOOD_MORE))])
+    assert len(needs) <= NEEDS_WORDS, len(needs)
     assert MOOD_MORE == 2
     code = link(prog)
     assert len(code) <= MOOD_WORDS, len(code)
-    return code + [NOP] * (MOOD_WORDS - len(code))
+    return code + [NOP] * (MOOD_WORDS - len(code)), needs + [NOP] * (NEEDS_WORDS - len(needs))
 
 # --- opening hours on popups, hours and figures on the Select Building list --------------------
 HOURS_AT, HOURS_WORDS = 0x088A3960, 110        # FUN_088a37bc: the copy of the rows written out eight at a time, never run (section 9)
@@ -1137,7 +1159,7 @@ if __name__ == '__main__':
     used = lambda words: len(words) - next((i for i, x in enumerate(words[::-1]) if x), len(words))
     jobs, at, parts = jobs_routine(); n_jobs = (JOBS_END - JOBS_AT) // 4
     (line_at, line, _), (count_at, count, _), (place_at, place, _), (place2_at, place2, _) = parts
-    home = home_routine(at); mood = mood_routine(at)
+    home = home_routine(at); mood, needs = mood_routine(at)
     info = info_routine(); n_info = (INFO_END - INFO_AT) // 4; jobless = jobless_routine()
     green, n_green = green_routine()
     green[(place2_at - GREEN_AT) // 4:(place2_at - GREEN_AT) // 4 + len(place2)] = place2      # the spare words after it: the matrix (zero) and half of 'place'
@@ -1164,6 +1186,8 @@ if __name__ == '__main__':
     if w(GREEN_HOOK[0]) not in (GREEN_HOOK[1], jal(GREEN_AT)): sys.exit('ERROR: unexpected code at %#x: %08x (building drawing); nothing written' % (GREEN_HOOK[0], w(GREEN_HOOK[0])))
     cur = area(MOOD_AT, MOOD_WORDS)
     if cur != mood and (cur_info[:len(info)] == info and any(cur)): sys.exit('ERROR: routine area at %#x is not empty; nothing written' % MOOD_AT)
+    cur = area(NEEDS_AT, NEEDS_WORDS)
+    if cur != needs and sha1(cur) != NEEDS_SHA1: sys.exit('ERROR: unexpected code at %#x (unused name-only popup); nothing written' % NEEDS_AT)
     if area(PLACE_AT, PLACE_WORDS) not in (area(PLACE_TWIN, PLACE_WORDS), place): sys.exit('ERROR: unexpected code at %#x (the copy of FUN_088352a8); nothing written' % PLACE_AT)
     cur = area(HOURS_AT, HOURS_WORDS)
     if cur != hours and sha1(cur) != HOURS_SHA1: sys.exit('ERROR: unexpected code at %#x (room for the opening hours); nothing written' % HOURS_AT)
@@ -1177,7 +1201,7 @@ if __name__ == '__main__':
         (PLATE_HOOK[0], PLATE_HOOK[1], jal(at['plate']), 'FUN_088dde50: the plate drawn')]
     for va, old, new, what in words:
         if w(va) not in (old, new): sys.exit('ERROR: unexpected code at %#x: %08x (%s); nothing written' % (va, w(va), what))
-    for va, block in ((JOBS_AT, jobs), (line_at, line), (HOME_AT, home), (JOBLESS_AT, jobless), (GREEN_AT, green), (MOOD_AT, mood),
+    for va, block in ((JOBS_AT, jobs), (line_at, line), (HOME_AT, home), (JOBLESS_AT, jobless), (GREEN_AT, green), (MOOD_AT, mood), (NEEDS_AT, needs),
                       (PLACE_AT, place), (HOURS_AT, hours), (HOURS_BUF, buf)):
         struct.pack_into('<%dI' % len(block), b, va + DELTA, *block)
     struct.pack_into('<%dI' % INFO_ROOM, b, INFO_AT + DELTA, *(info + [NOP] * (INFO_ROOM - len(info))))
@@ -1194,5 +1218,5 @@ if __name__ == '__main__':
     print('distance from the last home: %d words at %#x (1 pointer moved to its twin)' % (HOME_WORDS, HOME_AT))
     print('Town Info: free homes, open jobs, residents without and with work, %d of %d words at %#x rewritten, %d numbers changed' % (len(info), n_info, INFO_AT, len(INFO_COUNTS)))
     print('green blink: routine of %d words at %#x (of %d, the last one the popup noted), 1 call redirected' % (n_green, GREEN_AT, GREEN_WORDS))
-    print('home happiness and complaints: routine of %d words at %#x' % (used(mood), MOOD_AT))
+    print('home happiness and complaints: routine of %d words at %#x and %d at %#x' % (used(mood), MOOD_AT, used(needs), NEEDS_AT))
     print('opening hours: routine of %d words at %#x (of %d) and a buffer of %d at %#x, 1 call redirected, 2 branches made unconditional' % (n_hours, HOURS_AT, HOURS_WORDS, buf_words, HOURS_BUF))
