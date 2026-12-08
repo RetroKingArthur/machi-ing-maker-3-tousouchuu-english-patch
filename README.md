@@ -6,6 +6,23 @@ confirm button.
 
 This repository contains no game files. You need your own ISO of the original Japanese game.
 
+## What the patch adds
+
+Since version 1.1.0 the patch also shows town information the game keeps to itself:
+
+- **Homes:** walk up to one and a second bubble shows how happy the family is, what it still
+  requires (road, job, school, police, fire, clinic, shop, quiet), how many residents have a job
+  and how many live there.
+- **Workplaces:** opening hours, jobs filled, and the distance from the last home you visited,
+  out of the 40 squares a resident will travel to work.
+- **Job range:** while a home's bubble is open, the workplaces its residents can reach blink green.
+- **Town Info:** free homes, open jobs, and residents with and without work.
+- **Select Building:** opening hours, and families and residents or jobs, on every row.
+- **The Boss's help topics** explain roads, job range and happiness.
+
+The patched ISO is also much smaller (37 MB instead of 181): the disc's firmware update and its
+padding are left out.
+
 ## Screenshots
 
 | | | |
