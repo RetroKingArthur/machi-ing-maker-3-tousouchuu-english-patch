@@ -41,6 +41,7 @@ LIMITS = {
     0x584: 15,                                                              # speaker name "Boss": FUN_088b47ec (16)
     0x684: 24, 0x694: 24,                                                   # request tags: FUN_088b087c (32, plus a 7-char word)
     0x63C: 16, 0x644: 16, 0x64C: 16, 0x67C: 16,                             # status words after a family name: FUN_088dd590 / FUN_088db8e4 (32)
+    0x654: 16, 0x65C: 16, 0x668: 16, 0x674: 16,                             # status words of a shop: FUN_088dcfc8 (with 0x63C-0x64C)
 }
 
 def strings(buf):

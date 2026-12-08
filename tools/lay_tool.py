@@ -69,9 +69,9 @@ SHORTS = [(LIST_AT + r * 4 * LIST_TEXTS + k * 4 + 2, LIST_Y0 + LIST_PITCH * r, L
 # character 0x86). The list asks for two strings of our own (ui.json, marked "added"): "Size:"
 # (0x530) and the coin (0x57C), which takes the place of the word "Points". The plain "Size" and
 # "Points" are shared with screens that add their own colon. A text starts 33 pixels left of its x.
-# "Size:" stays at 237 and the size moves from 277 to 272. The cost stays right-aligned and now
-# ends at 400 (was 412); the coin follows at 403.
-SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 2 * 4, 310, 305, 'build menu row %d: size value x' % r) for r in range(LIST_ROWS)]
+# "Size:" stays at 237 and the size moves from 277 to 272 (both moved again further down, for the
+# opening hours). The cost stays right-aligned and now ends at 400 (was 412); the coin follows at 403.
+SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 2 * 4, 310, 321, 'build menu row %d: size value x' % r) for r in range(LIST_ROWS)]
 SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 3 * 4, 345, 436, 'build menu row %d: coin x (was the "Points" label)' % r) for r in range(LIST_ROWS)]
 SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 4 * 4, 340, 328, 'build menu row %d: cost x' % r) for r in range(LIST_ROWS)]
 BUILD_LABELS = [(0x088A5354, 0x2405052C, 0x24050530, 'build menu list: "Size:" (added string)'),
@@ -189,6 +189,17 @@ CODE += [(0x088CEC08, 0x94420000, JAL_COPY, 'Tousouchuu Map Select: whole unit s
          (0x088CEC10, 0xA7A00016, 0x00000000, 'nop')]
 
 CODE += BUILD_LABELS + SHOP + PANEL
+
+# Build menu list, the text after "Size:". code_tool.py (its section 9) adds the opening hours and the
+# figures of the detail screen to it: "4x3  17-24  Jobs: 26" is the longest, 189 pixels in the font,
+# and the text was 128 wide. It is now 256 wide and drawn 144 across instead of 72 (scale 1.8 to 3.6),
+# so the letters keep their size, 9/16 of the font's. A text is centred on its x. The block sits against
+# the price: "Size:" moves 20 to the left and now starts at 218 (the longest name, "W.House+Garden", ends
+# at 154); what follows it starts at 249 (x 321; it was at 269, x 305) and ends at 356 at most. The price
+# is not touched: its five digits start at 364 at the earliest and end at 400.
+SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 1 * 4, 270, 250, 'build menu row %d: "Size:" x' % r) for r in range(LIST_ROWS)]
+CODE += [(0x088A5528, 0x24060080, 0x24060100, 'build menu list: size text width 128 -> 256'),
+         (0x088A5534, 0x3C023FE6, 0x3C024066, 'build menu list: size text width scale 1.8 -> 3.6 (the low half, 0x6666, is the same)')]
 
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] != 'apply': sys.exit(__doc__)

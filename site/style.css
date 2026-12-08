@@ -248,6 +248,8 @@ h1 { margin: 0 0 12px; font-weight: 500; line-height: 1.15; }
 .qa dt { font-size: 17px; margin-top: 12px; }
 .qa dt:first-child { margin-top: 0; }
 .qa dd { margin: 2px 0 0; color: var(--ink-2); }
+.changes .when { margin-left: 8px; font-size: 14px; color: var(--ink-2); }
+.changes .facts { margin: 6px 0 4px; }
 
 /* Footer: one small line */
 .foot { padding: 10px 16px 14px; text-align: center; color: var(--ink-3); font-size: 12px; }

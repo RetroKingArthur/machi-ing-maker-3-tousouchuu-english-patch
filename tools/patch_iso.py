@@ -16,7 +16,8 @@ What it does:
   - decrypts the game's executable (tools/eboot_decrypt.py; the one on the disc is encrypted)
     and checks the result;
   - runs tools/build_all.py (text, font, added code, textures) into build/;
-  - writes the patched image and prints its SHA-1.
+  - writes the patched image, without the firmware update the disc carries and without the
+    padding between its files (about 40 MB instead of 147), and prints its SHA-1.
 
 The result has a decrypted executable, so a real PSP needs custom firmware to run it; PPSSPP
 runs it as it is."""
@@ -40,6 +41,7 @@ EXTRACT = ['PSP_GAME/USRDIR/archive1.arc', 'PSP_GAME/PARAM.SFO', 'PSP_GAME/ICON0
 REPLACE = ['PSP_GAME/USRDIR/archive1.arc=build/archive1.arc', 'PSP_GAME/SYSDIR/EBOOT.BIN=build/BOOT.BIN',
            'PSP_GAME/SYSDIR/BOOT.BIN=build/BOOT.BIN', 'PSP_GAME/PARAM.SFO=build/PARAM.SFO',
            'PSP_GAME/ICON0.PNG=data/icon/ICON0.PNG', 'PSP_GAME/ICON1.PMF=data/icon/ICON1.PMF']     # the PSP menu's icon and clip
+DROP = ['PSP_GAME/SYSDIR/UPDATE']                      # the firmware update the disc carries (29 MB): nothing uses it
 def sha1(path):
     h = hashlib.sha1()
     with open(path, 'rb') as f:
@@ -93,7 +95,7 @@ def main():
     print('building the English files (about a minute)...', flush=True)
     runner.run('tools/build_all.py', quiet=FROZEN)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    runner.run('tools/iso_tool.py', 'build', iso, out, *REPLACE, quiet=FROZEN)
+    runner.run('tools/iso_tool.py', 'build', iso, out, *REPLACE, *(x for path in DROP for x in ('--drop', path)), quiet=FROZEN)
     print('\nDone: %s\n  %d bytes, SHA-1 %s' % (out, os.path.getsize(out), sha1(out)))
     return asked
 

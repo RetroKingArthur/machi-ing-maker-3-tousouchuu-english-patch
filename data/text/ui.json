@@ -374,9 +374,33 @@
   "en": "Population Trend"
  },
  {
+  "off": 1172,
+  "jp": "",
+  "en": "Free Homes",
+  "added": true
+ },
+ {
   "off": 1180,
   "jp": "テナント割合",
   "en": "Tenant Ratio"
+ },
+ {
+  "off": 1184,
+  "jp": "",
+  "en": "Open Jobs",
+  "added": true
+ },
+ {
+  "off": 1188,
+  "jp": "",
+  "en": "Unemployed",
+  "added": true
+ },
+ {
+  "off": 1192,
+  "jp": "",
+  "en": "Employed",
+  "added": true
  },
  {
   "off": 1196,
@@ -475,9 +499,27 @@
   "en": "Families"
  },
  {
+  "off": 1336,
+  "jp": "",
+  "en": "Door/Road/Job/School///Police/Fire/Clinic/Shop/Noise",
+  "added": true
+ },
+ {
+  "off": 1340,
+  "jp": "",
+  "en": "Fam",
+  "added": true
+ },
+ {
   "off": 1344,
   "jp": "世帯人数",
   "en": "Residents"
+ },
+ {
+  "off": 1348,
+  "jp": "",
+  "en": "Res",
+  "added": true
  },
  {
   "off": 1356,
@@ -485,9 +527,21 @@
   "en": "Employees"
  },
  {
+  "off": 1360,
+  "jp": "",
+  "en": "Employment",
+  "added": true
+ },
+ {
   "off": 1368,
   "jp": "来客数",
   "en": "Customers"
+ },
+ {
+  "off": 1372,
+  "jp": "",
+  "en": "Home",
+  "added": true
  },
  {
   "off": 1376,
@@ -495,9 +549,21 @@
   "en": "Visitors"
  },
  {
+  "off": 1380,
+  "jp": "",
+  "en": "Jobs",
+  "added": true
+ },
+ {
   "off": 1384,
   "jp": "定員数",
   "en": "Capacity"
+ },
+ {
+  "off": 1388,
+  "jp": "",
+  "en": "Happy",
+  "added": true
  },
  {
   "off": 1392,
