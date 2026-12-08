@@ -84,11 +84,11 @@ svg .cut-line.thick { stroke-width: 4.5; }
 .device { display: flex; flex-direction: column; align-items: center; }
 
 /* The menu, above the chosen section */
-.xmb-tabs { display: flex; gap: clamp(8px, 2vw, 28px); margin: 0 0 18px -6px; }
+.xmb-tabs { display: flex; gap: clamp(0px, .7vw, 16px); margin: 0 0 18px -6px; }
 .tab {
   -webkit-appearance: none; appearance: none; border: 0; background: none; cursor: pointer;
   display: grid; justify-items: center; align-content: end; gap: 2px;
-  padding: 4px 6px 0; min-width: 64px; height: 76px;
+  padding: 4px 4px 0; min-width: 48px; height: 76px;
   color: var(--ink-3); font-size: 14px;
 }
 .tab svg { width: 36px; height: 36px; opacity: .65; }
@@ -250,6 +250,8 @@ h1 { margin: 0 0 12px; font-weight: 500; line-height: 1.15; }
 .qa dd { margin: 2px 0 0; color: var(--ink-2); }
 .changes .when { margin-left: 8px; font-size: 14px; color: var(--ink-2); }
 .changes .facts { margin: 6px 0 4px; }
+.features .ver { margin-left: 6px; padding: 1px 7px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; font-size: 12px; white-space: nowrap; color: var(--ink-2); }
+.features .facts b { color: #fff; font-weight: inherit; }
 
 /* Footer: one small line */
 .foot { padding: 10px 16px 14px; text-align: center; color: var(--ink-3); font-size: 12px; }
