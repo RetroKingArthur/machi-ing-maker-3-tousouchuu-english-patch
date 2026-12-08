@@ -279,7 +279,8 @@ Room: 'extra' and 'plate' after the shops' line (section 4); 'line' just below t
 place of FUN_08835374 (51 words), which is the same, byte for byte, as FUN_088352a8 before it
 and which nothing calls, jumps or points to, and for its last part and the matrix the spare
 words after the green routine (section 7)."""
-import struct, sys
+import os, struct, sys
+EXTRAS = os.environ.get('MM3T_EXTRAS', '1') != '0'     # False: the translation alone (patch_iso.py --plain)
 DELTA = -0x08803E4C
 FONT_AT, FONT_END, FONT_STUB = 0x0890EBCC, 0x08912220, 0x08867318
 CAVE = FONT_END - 0x240                       # name routine, up to 126 words
@@ -1154,6 +1155,11 @@ if __name__ == '__main__':
     struct.pack_into('<%dI' % len(m), b, MONTH_AT + DELTA, *m)
     for va, old, new, what in MONTH_HOOKS: struct.pack_into('<I', b, va + DELTA, new)
     open(sys.argv[2], 'wb').write(b)
+    print('name plate: routine of %d words at %#x, 2 calls redirected; draw routine of %d words at %#x, 1 instruction redirected' % (len(code), CAVE, len(draw), DRAW_AT))
+    print('date text: routine of %d words at %#x, 3 calls redirected, 1 test widened' % (len(m), MONTH_AT))
+    print('build menu points: routines of %d words at %#x, 2 calls redirected' % (len(pts), PTS_CODE))
+    print('long choice list: %d words at %#x, 1 call redirected' % (len(stub), LIST_AT))
+    if not EXTRAS: sys.exit(0)                          # the translation alone: none of the added town information (sections 4 to 10)
     import hashlib
     # Sections 4 to 10: everything is looked at first, then written.
     area = lambda va, n: [w(va + 4 * i) for i in range(n)]
@@ -1211,10 +1217,6 @@ if __name__ == '__main__':
     struct.pack_into('<I', b, GREEN_HOOK[0] + DELTA, jal(GREEN_AT))
     for va, old, new, what in words: struct.pack_into('<I', b, va + DELTA, new)
     open(sys.argv[2], 'wb').write(b)
-    print('name plate: routine of %d words at %#x, 2 calls redirected; draw routine of %d words at %#x, 1 instruction redirected' % (len(code), CAVE, len(draw), DRAW_AT))
-    print('date text: routine of %d words at %#x, 3 calls redirected, 1 test widened' % (len(m), MONTH_AT))
-    print('build menu points: routines of %d words at %#x, 2 calls redirected' % (len(pts), PTS_CODE))
-    print('long choice list: %d words at %#x, 1 call redirected' % (len(stub), LIST_AT))
     print('building popup: %d of %d words at %#x rewritten (the shops\' line, and the second bubble: %d words at %#x, %d at %#x, %d at %#x, %d at %#x, a matrix at %#x), 2 calls redirected, %d numbers changed'
           % (used(jobs), n_jobs, JOBS_AT, len(line), line_at, len(count), count_at, used(place), place_at, len(place2), place2_at, ALT2, len(BUBBLE_TEXTS)))
     print('distance from the last home: %d words at %#x (1 pointer moved to its twin)' % (HOME_WORDS, HOME_AT))

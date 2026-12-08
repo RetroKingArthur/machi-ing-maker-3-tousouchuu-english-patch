@@ -1,7 +1,8 @@
-# Build the downloads on every push and pull request: the translation package
-# (mm3t-english-data.zip, the same for every system) and the patcher program for Windows,
+# Build the downloads on every push and pull request: the two translation packages
+# (mm3t-english-data.zip, the translation alone, and mm3t-english-data-plus.zip, with the
+# added town information; the same for every system) and the patcher program for Windows,
 # macOS and Linux. Each program is started once to check that it runs the tools from the
-# package. The four files and their SHA-256 checksums are kept as a build artifact.
+# package. The five files and their SHA-256 checksums are kept as a build artifact.
 # Releases are made by hand (release.yml).
 name: build
 
@@ -48,8 +49,8 @@ jobs:
           cd dist
           if [ "${{ matrix.name }}" = windows ]; then 7z a ../release/mm3t-english-patcher-windows.zip "${{ matrix.file }}" README.txt
           else chmod +x "${{ matrix.file }}"; tar czf ../release/mm3t-english-patcher-${{ matrix.name }}.tar.gz "${{ matrix.file }}" README.txt; fi
-          # the translation package is the same everywhere: the Linux one is the one delivered
-          if [ "${{ matrix.name }}" = linux ]; then cp mm3t-english-data.zip ../release/; fi
+          # the translation packages are the same everywhere: the Linux ones are the ones delivered
+          if [ "${{ matrix.name }}" = linux ]; then cp mm3t-english-data.zip mm3t-english-data-plus.zip ../release/; fi
       - uses: actions/upload-artifact@v7
         with:
           name: part-${{ matrix.name }}-${{ github.sha }}
@@ -72,7 +73,7 @@ jobs:
       - name: Checksums
         run: |
           cd release
-          ls mm3t-english-data.zip mm3t-english-patcher-windows.zip mm3t-english-patcher-macos.tar.gz mm3t-english-patcher-linux.tar.gz
+          ls mm3t-english-data.zip mm3t-english-data-plus.zip mm3t-english-patcher-windows.zip mm3t-english-patcher-macos.tar.gz mm3t-english-patcher-linux.tar.gz
           sha256sum mm3t-english-* | tee SHA256SUMS.txt
       - uses: actions/upload-artifact@v7
         with:

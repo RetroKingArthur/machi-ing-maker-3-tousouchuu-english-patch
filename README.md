@@ -8,7 +8,8 @@ This repository contains no game files. You need your own ISO of the original Ja
 
 ## What the patch adds
 
-Since version 1.1.0 the patch also shows town information the game keeps to itself:
+The patch comes in two editions. **Translation only** is the game as it was made, in English.
+**Translation + town info** also shows town information the game keeps to itself:
 
 - **Homes:** walk up to one and a second bubble shows how happy the family is, what it still
   requires (road, job, school, police, fire, clinic, shop, quiet), how many residents have a job
@@ -20,8 +21,8 @@ Since version 1.1.0 the patch also shows town information the game keeps to itse
 - **Select Building:** opening hours, and families and residents or jobs, on every row.
 - **The Boss's help topics** explain roads, job range and happiness.
 
-The patched ISO is also much smaller (37 MB instead of 181): the disc's firmware update and its
-padding are left out.
+In both editions the patched ISO is much smaller (37 MB instead of 181): the disc's firmware
+update and its padding are left out.
 
 ## Screenshots
 
@@ -34,7 +35,8 @@ padding are left out.
 ## How to patch your game
 
 1. Open the [Releases page](../../releases/latest) and download two files into the same folder:
-   - `mm3t-english-data.zip` (the translation; do not unpack it)
+   - a translation file (do not unpack it): `mm3t-english-data-plus.zip` for the translation with
+     town info, or `mm3t-english-data.zip` for the translation only
    - the patcher for your computer: `windows`, `macos` or `linux` (unpack this one)
 2. Give the patcher your ISO:
    - **Windows:** drag the ISO onto `mm3t-english-patcher.exe`. If Windows says it
@@ -48,7 +50,7 @@ padding are left out.
 Play the patched ISO in PPSSPP, or copy it to the `ISO` folder of a PSP with custom firmware.
 
 Nothing is installed on your computer. When the translation is updated, you only need the
-new `mm3t-english-data.zip`.
+new translation file. To change edition, patch your original ISO again with the other file.
 
 **If it says the SHA-1 does not match:** your ISO is not the same dump the patch was made for
 (SHA-1 `cddb8a7dfba97462f7526a7c79b41ffba41337ff`), or it is already patched.

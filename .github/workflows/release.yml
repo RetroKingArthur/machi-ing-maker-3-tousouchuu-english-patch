@@ -5,7 +5,7 @@
 #
 # The version asked for must be the one in the VERSION file, in the form
 # X.Y.Z (semantic versioning), and must not be released yet. It builds main, then tags that
-# commit <VERSION> (no "v" in front) and publishes the release with the four downloads and their SHA-256
+# commit <VERSION> (no "v" in front) and publishes the release with the five downloads and their SHA-256
 # checksums.
 name: release
 
@@ -73,4 +73,4 @@ jobs:
           gh release create "$v" release/mm3t-english-* release/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "City Maker 3 x On the Run: English patch $v" \
-            --notes "Download two files into one folder: mm3t-english-data.zip (the translation; do not unpack it) and the patcher for your system (unpack that one). Then give the patcher your own ISO of the original game. The steps are in the README."
+            --notes "Download two files into one folder: a translation file (do not unpack it) and the patcher for your system (unpack that one). The translation file is either mm3t-english-data.zip (the translation alone) or mm3t-english-data-plus.zip (the translation with added town information: a second bubble on buildings, extra Town Info figures, opening hours). Then give the patcher your own ISO of the original game. The steps are in the README."

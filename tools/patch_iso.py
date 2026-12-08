@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Build the English disc image from your own copy of the game. This is the one command to run.
 
-  python3 tools/patch_iso.py ORIGINAL.iso [--out ENGLISH.iso]
+  python3 tools/patch_iso.py ORIGINAL.iso [--out ENGLISH.iso] [--plain | --plus]
+
+There are two editions. "Plus" is the translation with the town information the patch adds
+(the second bubble on buildings, the extra Town Info figures, opening hours and so on). "Plain"
+is the translation alone, the game as it was made. From source the default is plus; a data
+package says which it is in its file edition.txt (packaging/make_data.py makes one of each).
 
 All it needs is ORIGINAL.iso, your own dump of the game (ULJS00242). The result is written next
 to it as ORIGINAL-patched.iso. From source this needs Python 3.10+ and Pillow
@@ -41,6 +46,7 @@ EXTRACT = ['PSP_GAME/USRDIR/archive1.arc', 'PSP_GAME/PARAM.SFO', 'PSP_GAME/ICON0
 REPLACE = ['PSP_GAME/USRDIR/archive1.arc=build/archive1.arc', 'PSP_GAME/SYSDIR/EBOOT.BIN=build/BOOT.BIN',
            'PSP_GAME/SYSDIR/BOOT.BIN=build/BOOT.BIN', 'PSP_GAME/PARAM.SFO=build/PARAM.SFO',
            'PSP_GAME/ICON0.PNG=data/icon/ICON0.PNG', 'PSP_GAME/ICON1.PMF=data/icon/ICON1.PMF']     # the PSP menu's icon and clip
+EDITIONS = {'plain': 'translation only', 'plus': 'translation and added town information'}
 DROP = ['PSP_GAME/SYSDIR/UPDATE']                      # the firmware update the disc carries (29 MB): nothing uses it
 def sha1(path):
     h = hashlib.sha1()
@@ -64,6 +70,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('iso', nargs='?', help='your original disc image')
     ap.add_argument('--out', help='where to write the English image (default: next to the original, NAME-patched.iso)')
+    ap.add_argument('--plain', action='store_true', help='the translation alone, without the added town information')
+    ap.add_argument('--plus', action='store_true', help='the translation with the added town information (the default from source)')
     ap.add_argument('--force', action='store_true', help='go on even if the image is not the known dump')
     ap.add_argument('--selftest', action='store_true', help='check that the program is complete, then stop')
     a = ap.parse_args()
@@ -76,6 +84,10 @@ def main():
     out = os.path.abspath(a.out) if a.out else iso and os.path.splitext(iso)[0] + '-patched.iso'
     os.chdir(ROOT)                                  # the tools use paths from the repository's top
     if a.selftest: return selftest()
+    edition = 'plain' if a.plain else 'plus' if a.plus else open('edition.txt').read().strip() if os.path.isfile('edition.txt') else 'plus'
+    if edition not in EDITIONS: sys.exit('ERROR: edition.txt says %r; it must be plain or plus' % edition)
+    os.environ['MM3T_EXTRAS'] = '1' if edition == 'plus' else '0'     # read by the tools (dlg_tool, ui_tool, lay_tool, code_tool)
+    print('edition: %s (%s)' % (edition, EDITIONS[edition]))
     if not os.path.isfile(iso): sys.exit('ERROR: %s not found' % iso)
     got = sha1(iso)
     if got == ISO_SHA1: print('disc image: %s, SHA-1 matches' % iso)

@@ -12,7 +12,8 @@ On the target panels the label and the value are separate texts. The value text 
 colon (":" + number padded to 4 + suffix), so the label has to end before the value's x - 108.
 The originals left 95 pixels for the label; "Target Population" needs 132.
 """
-import struct, sys
+import os, struct, sys
+EXTRAS = os.environ.get('MM3T_EXTRAS', '1') != '0'     # False: the translation alone (patch_iso.py --plain), without the added town information
 DELTA = -0x08803E4C
 # (address of the float x, original, new, what)
 MOVES = [
@@ -71,7 +72,7 @@ SHORTS = [(LIST_AT + r * 4 * LIST_TEXTS + k * 4 + 2, LIST_Y0 + LIST_PITCH * r, L
 # "Points" are shared with screens that add their own colon. A text starts 33 pixels left of its x.
 # "Size:" stays at 237 and the size moves from 277 to 272 (both moved again further down, for the
 # opening hours). The cost stays right-aligned and now ends at 400 (was 412); the coin follows at 403.
-SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 2 * 4, 310, 321, 'build menu row %d: size value x' % r) for r in range(LIST_ROWS)]
+SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 2 * 4, 310, 321 if EXTRAS else 305, 'build menu row %d: size value x' % r) for r in range(LIST_ROWS)]
 SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 3 * 4, 345, 436, 'build menu row %d: coin x (was the "Points" label)' % r) for r in range(LIST_ROWS)]
 SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 4 * 4, 340, 328, 'build menu row %d: cost x' % r) for r in range(LIST_ROWS)]
 BUILD_LABELS = [(0x088A5354, 0x2405052C, 0x24050530, 'build menu list: "Size:" (added string)'),
@@ -197,9 +198,10 @@ CODE += BUILD_LABELS + SHOP + PANEL
 # the price: "Size:" moves 20 to the left and now starts at 218 (the longest name, "W.House+Garden", ends
 # at 154); what follows it starts at 249 (x 321; it was at 269, x 305) and ends at 356 at most. The price
 # is not touched: its five digits start at 364 at the earliest and end at 400.
-SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 1 * 4, 270, 250, 'build menu row %d: "Size:" x' % r) for r in range(LIST_ROWS)]
-CODE += [(0x088A5528, 0x24060080, 0x24060100, 'build menu list: size text width 128 -> 256'),
-         (0x088A5534, 0x3C023FE6, 0x3C024066, 'build menu list: size text width scale 1.8 -> 3.6 (the low half, 0x6666, is the same)')]
+if EXTRAS:
+  SHORTS += [(LIST_AT + r * 4 * LIST_TEXTS + 1 * 4, 270, 250, 'build menu row %d: "Size:" x' % r) for r in range(LIST_ROWS)]
+  CODE += [(0x088A5528, 0x24060080, 0x24060100, 'build menu list: size text width 128 -> 256'),
+           (0x088A5534, 0x3C023FE6, 0x3C024066, 'build menu list: size text width scale 1.8 -> 3.6 (the low half, 0x6666, is the same)')]
 
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] != 'apply': sys.exit(__doc__)
