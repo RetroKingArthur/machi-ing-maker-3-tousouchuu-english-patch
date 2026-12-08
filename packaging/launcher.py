@@ -1,6 +1,7 @@
 """The program in the per-system downloads: Python and Pillow, and nothing of the patch itself.
-The patch (the tools and the translation data) is the separate package mm3t-english-data.zip,
-the same for every system. This finds that package next to the program (as the zip or
+The patch (the tools and the translation data) is a separate package, the same for every system:
+mm3t-english-data.zip (the translation alone) or mm3t-english-data-plus.zip (with the added town
+information). This finds that package next to the program (as the zip or
 unpacked), copies it to a temporary folder, runs its tools/patch_iso.py there and removes the
 folder at the end. A new translation therefore needs only a new data package."""
 import glob, os, runpy, shutil, sys, tempfile, zipfile
@@ -13,7 +14,15 @@ def find():
         d = os.path.join(base, NAME)
         if os.path.isfile(os.path.join(d, 'tools', 'patch_iso.py')): return d
         z = sorted(glob.glob(os.path.join(base, NAME + '*.zip')))
-        if z: return z[-1]
+        if len(z) > 1 and sys.stdin is not None and sys.stdin.isatty():      # both editions are there: ask
+            print('More than one translation package is in this folder:')
+            for i, x in enumerate(z): print('  %d. %s' % (i + 1, os.path.basename(x)))
+            try: n = int(input('Which one? Type its number and press Enter:\n> ').strip())
+            except (ValueError, EOFError): n = 0
+            if 1 <= n <= len(z): return z[n - 1]
+        if z:
+            if len(z) > 1: print('Using %s' % os.path.basename(z[-1]))
+            return z[-1]
     return None
 
 def stop(msg):
@@ -26,7 +35,7 @@ def stop(msg):
 if __name__ == '__main__':
     src = find()
     if not src:
-        stop('The translation package was not found.\nDownload %s.zip and put it in the same folder as this program (no need to unpack it).' % NAME)
+        stop('The translation package was not found.\nDownload %s.zip or %s-plus.zip and put it in the same folder as this program (no need to unpack it).' % (NAME, NAME))
     work = tempfile.mkdtemp(prefix='mm3t-')
     try:
         if os.path.isdir(src): shutil.copytree(src, os.path.join(work, NAME))

@@ -13,6 +13,14 @@ Always build from the ORIGINAL BOOT.BIN and archive1.arc.  In the JSON "en" text
 split into further boxes automatically at a space or line break.
 """
 import json, os, struct, sys
+EXTRAS = os.environ.get('MM3T_EXTRAS', '1') != '0'     # False: the translation alone (patch_iso.py --plain), without the added town information
+def texts(path):
+    """The translation file. Without the extras, a text that explains them ("en_plain" beside its "en") is the plain one."""
+    items = json.load(open(path, encoding='utf-8'))
+    if not EXTRAS:
+        for i in items:
+            if 'en_plain' in i: i['en'] = i['en_plain']
+    return items
 
 DELTA = -0x8803E4C                 # EBOOT file offset = VA + DELTA
 SLOT26 = 0x1E80000                 # sub-archive holding the dialogue files
@@ -270,7 +278,7 @@ def extract(boot, arc_path, out_json, translated=None):
 
 def build(boot, arc_path, in_json, out_dir, max_chars=120, width=36, rows=3):
     e = bytearray(open(boot, 'rb').read()); arc = bytearray(open(arc_path, 'rb').read())
-    tr = {i['id']: wrap(i['en'], width, rows) for i in json.load(open(in_json, encoding='utf-8')) if i.get('en')}
+    tr = {i['id']: wrap(i['en'], width, rows) for i in texts(in_json) if i.get('en')}
     used = set(); problems = []; warns = []; npages = nsplit = 0
     files = list(dialogue_files(e, arc))
     region = min(f[4] for f in files)
@@ -335,7 +343,7 @@ def verify(orig_boot, orig_arc, in_json, out_dir, max_chars=120, width=36, rows=
     e = open(orig_boot, 'rb').read(); arc0 = open(orig_arc, 'rb').read()
     ne = open(os.path.join(out_dir, 'BOOT.BIN'), 'rb').read(); arc = open(os.path.join(out_dir, 'archive1.arc'), 'rb').read()
     assert list(struct.unpack_from('<%dI' % len(CTOR), ne, fo(CTOR_VA))) == CTOR, 'constructor not patched'
-    tr = {i['id']: i for i in json.load(open(in_json, encoding='utf-8'))}
+    tr = {i['id']: i for i in texts(in_json)}
     order = struct.unpack_from('<29I', e, fo(ORDER_VA))
     ok = bad = boxes = longest = 0; first_bad = []
     for fno, si, lines, hdr_off, o0, s0 in dialogue_files(e, arc0):

@@ -12,7 +12,8 @@ any offset the game computes still work. An item marked "added": true is a strin
 a table cell in the middle of an original string (an offset the game never asks for), and code is
 patched to ask for it (lay_tool.py). Run after dlg_tool.py build (it uses spare space that
 build leaves in the dialogue constructor)."""
-import json, struct, sys
+import json, os, struct, sys
+EXTRAS = os.environ.get('MM3T_EXTRAS', '1') != '0'     # False: the translation alone (patch_iso.py --plain), without the added town information
 
 SLOT26 = 0x1E80000; ENTRY = 0x118; SLOT26_SIZE_FIELD = 0xD8
 DELTA = -0x8803E4C
@@ -73,6 +74,7 @@ if __name__ == '__main__':
         extra = bytearray(); base = n * 4 + n * 4; used = 0; bad = []
         for item in json.load(open(a[3], encoding='utf-8')):
             if not item.get('en'): continue
+            if item.get('extra') and not EXTRAS: continue       # a label of the added town information
             if item.get('added'):                               # a string of our own, in a cell the game's strings do not start at
                 if item['off'] in known or item['off'] % 4 or item['off'] >= s: bad.append('offset %#x cannot take an added string' % item['off']); continue
             elif item['off'] not in known: bad.append('no string starts at offset %#x' % item['off']); continue

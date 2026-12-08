@@ -2,10 +2,15 @@ English patch for Machi-ing Maker 3 x Tousouchuu (PSP, ULJS00242)
 "City Maker 3 x On the Run"
 
 You need three files in one folder:
-  1. mm3t-english-data.zip     the translation (the same for every system; do not unpack)
+  1. the translation, one of these two (the same for every system; do not unpack):
+       mm3t-english-data.zip        the translation alone: the game as it was made, in English
+       mm3t-english-data-plus.zip   the translation, plus town information the game never showed:
+                                    a second bubble on buildings (happiness, what a home requires,
+                                    jobs, opening hours), extra Town Info figures, and more
   2. mm3t-english-patcher      the program for your system (.exe on Windows)
   3. your own ISO of the original Japanese game
-Nothing is installed. A newer translation only needs a newer mm3t-english-data.zip.
+Nothing is installed. A newer translation only needs a newer translation file.
+To change edition later, patch your original ISO again with the other file.
 
 Windows:  drag your ISO onto mm3t-english-patcher.exe
           (or double-click the program and drag the ISO into the window, then press Enter).
