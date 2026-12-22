@@ -55,6 +55,12 @@ new translation file. To change edition, patch your original ISO again with the 
 **If it says the SHA-1 does not match:** your ISO is not the same dump the patch was made for
 (SHA-1 `cddb8a7dfba97462f7526a7c79b41ffba41337ff`), or it is already patched.
 
+## Support
+
+The patch is free and always will be. If you enjoy it:
+
+<a href="https://buymeacoffee.com/retrokingarthur"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="41"></a>
+
 ## Licence
 
 The tools and the English translation are free software under the GNU General Public License,
